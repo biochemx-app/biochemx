@@ -731,14 +731,14 @@
       }
       const TOUR_STEPS = [
         { t: "أهلاً بك في BiochemX 👋", d: "هذه جولة سريعة تعرّفك على كل جزء في المنصة خطوة بخطوة. يمكنك تخطيها الآن وإعادة فتحها في أي وقت من زر «جولة في المنصة» في القائمة الجانبية." },
-        { t: "الرئيسية ⌂", d: "صفحتك الرئيسية تعرض ملخص تقدمك: نسبة إنجاز المنهج، عدد الوحدات المكتملة، وعدد الدروس التي درستِها، مع تحليل مبسط لأدائك." },
-        { t: "محتوى المنهج ▤", d: "من هنا تتصفحين الوحدات الدراسية، وكل وحدة تحتوي دروساً مرتبة. اضغطي على الوحدة لعرض دروسها ثم اختاري الدرس الذي تريدين البدء به." },
-        { t: "داخل الدرس 📖", d: "كل درس منظم في تبويبات واضحة: شرح الدرس النصي مع الصور، فيديو الشرح، ملف PDF، حلقة البودكاست الصوتية، والنشاط التفاعلي، وكلها تعمل من أي جهاز." },
-        { t: "أجزاء الدرس 📑", d: "بعض الدروس مقسمة إلى أجزاء قصيرة مرتبة تتنقلين بينها واحداً تلو الآخر، وبعد قراءة كل جزء اضغطي «تحديد الجزء كمكتمل» ليحفظ النظام تقدمك تلقائياً." },
-        { t: "الاختبارات 📝", d: "في نهاية كل درس يوجد اختبار قصير. اختاري إجابتك ثم اضغطي «إنهاء» لتظهر نتيجتك فوراً بالنسبة المئوية، وتُحفظ درجتك في حسابك مباشرة." },
-        { t: "أدائي ↗", d: "صفحة أدائي تجمع كل نتائج اختباراتك ودرجاتك في مكان واحد، لتعرفي نقاط قوتك والدروس التي تحتاج مراجعة." },
-        { t: "ملفي الشخصي ☺ والإعدادات ⚙", d: "من ملفك الشخصي تراجعين بيانات حسابك، ومن الإعدادات تغيّرين مظهر المنصة (فاتح أو داكن أو تلقائي) وتديرين بياناتك المحلية." },
-        { t: "كل شيء محفوظ ☁️", d: "تقدمك ونتائجك محفوظة بأمان في حسابك، وتكملين من أي جهاز بتسجيل الدخول فقط. يمكنك إعادة هذه الجولة متى شئتِ من القائمة الجانبية. بالتوفيق! 🚀" },
+        { t: "الرئيسية ⌂", d: "صفحتك الرئيسية تعرض ملخص تقدمك: نسبة إنجاز المنهج، عدد الوحدات المكتملة، وعدد الدروس التي درستها، مع تحليل مبسط لأدائك." },
+        { t: "محتوى المنهج ▤", d: "من هنا تتصفح الوحدات الدراسية، وكل وحدة تحتوي دروساً مرتبة. اضغط على الوحدة لعرض دروسها ثم اختر الدرس الذي تريد البدء به." },
+        { t: "داخل الدرس 📖", d: "كل درس منظم في تبويبات واضحة: شرح الدرس النصي مع الصور، فيديو الشرح، ملف PDF، حلقة البودكاست الصوتية، والنشاط التفاعلي." },
+        { t: "أجزاء الدرس 📑", d: "بعض الدروس مقسمة إلى أجزاء قصيرة مرتبة تتنقل بينها واحداً تلو الآخر، وبعد قراءة كل جزء اضغط «تحديد الجزء كمكتمل» ليحفظ النظام تقدمك تلقائياً." },
+        { t: "الاختبارات 📝", d: "في نهاية كل درس يوجد اختبار قصير. اختر إجابتك ثم اضغط «إنهاء» لتظهر نتيجتك فوراً بالنسبة المئوية، وتُحفظ درجتك في حسابك مباشرة." },
+        { t: "أدائي ↗", d: "صفحة أدائي تجمع كل نتائج اختباراتك ودرجاتك في مكان واحد، لتعرف نقاط قوتك والدروس التي تحتاج مراجعة." },
+        { t: "ملفي الشخصي ☺ والإعدادات ⚙", d: "من ملفك الشخصي تراجع بيانات حسابك، ومن الإعدادات تغيّر مظهر المنصة (فاتح أو داكن أو تلقائي) وتدير بياناتك المحلية." },
+        { t: "كل شيء محفوظ ☁️", d: "تقدمك ونتائجك محفوظة بأمان في حسابك. يمكنك إعادة هذه الجولة متى شئت من القائمة الجانبية. بالتوفيق! 🚀" },
       ];
       let tourIdx = 0, tourShownOnce = false, signupNotice = "";
       function showTour() { tourIdx = 0; drawTour(); }
@@ -815,12 +815,12 @@
       function uploadErrAr(e) {
         const m = String((e && (e.message || e.error)) || e || "").toLowerCase();
         if (m.includes("maximum allowed size") || m.includes("payload too large") || m.includes("413") || m.includes("too large"))
-          return "حجم الملف يتجاوز الحد المسموح (" + MAX_UPLOAD_MB + " ميجابايت). صغّري الملف أو استخدمي رابطاً خارجياً.";
+          return "حجم الملف يتجاوز الحد المسموح (" + MAX_UPLOAD_MB + " ميجابايت). صغّر الملف أو استخدم رابطاً خارجياً.";
         if (m.includes("mime") || m.includes("content-type") || m.includes("not allowed"))
-          return "نوع الملف غير مدعوم. استخدمي MP4 للفيديو أو MP3 للصوت.";
+          return "نوع الملف غير مدعوم. استخدم MP4 للفيديو أو MP3 للصوت.";
         if (m.includes("quota") || m.includes("storage exceeded") || m.includes("insufficient"))
-          return "مساحة التخزين ممتلئة. احذفي ملفات قديمة ثم حاولي مرة أخرى.";
-        return "تعذر رفع الملف. تحققي من الاتصال بالإنترنت وحاولي مرة أخرى.";
+          return "مساحة التخزين ممتلئة. احذف ملفات قديمة ثم حاول مرة أخرى.";
+        return "تعذر رفع الملف. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.";
       }
       function mediaHtml(url, kind) {
         const u = (url || "").trim();
@@ -904,7 +904,7 @@
       async function applyRemoteSession(user) {
         if (!user) { S.user=null; S.role=null; S.teacherSession=null; route(); return; }
         const { data: profile, error } = await sb.from("profiles").select("role,display_name,tour_seen").eq("user_id",user.id).single();
-        if (error || !profile) { S.user=null; S.role=null; route(); alert("تعذر تحميل صلاحيات الحساب. تأكدي من إعداد قاعدة البيانات."); return; }
+        if (error || !profile) { S.user=null; S.role=null; route(); alert("تعذر تحميل صلاحيات الحساب. تأكد من إعداد قاعدة البيانات."); return; }
         S.user = profile.display_name || user.email || "مستخدم";
         S.role = profile.role;
         S.tourSeen = !!profile.tour_seen;
@@ -1094,19 +1094,19 @@
       const R = {
         login() {
           return backendReady
-            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">دخول الطالب</h1><p style="color:var(--mut)">سجلي دخولك لمتابعة دروسك ونتائجك من أي جهاز.</p><label for="nm" style="text-align:right">البريد الإلكتروني</label><input id="nm" type="email" autocomplete="username" placeholder="بريدك الإلكتروني" onkeydown="if(event.key==='Enter')doLogin('student')"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="current-password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin('student')"><p style="text-align:left;margin:-4px 0 8px"><a href="#forgot" style="color:var(--pri);font-size:13px">نسيتِ كلمة المرور؟</a></p><p id="ser" style="color:var(--bad);margin:0 0 10px"></p>${signupNotice ? `<p style="color:var(--ok);background:#e7f9ee;border-radius:10px;padding:10px;font-size:13px">تم إنشاء حسابك بنجاح 🎉 أرسلنا رسالة تأكيد إلى ${esc(signupNotice)}. افتحي بريدك واضغطي رابط التأكيد ثم سجلي الدخول من هنا.</p>` : ""}<button class="btn" style="width:100%" id="slbtn" onclick="doLogin('student')">دخول إلى المنصة</button><p>ليس لديك حساب؟ <a href="#register" style="color:var(--pri);font-weight:700">إنشاء حساب طالب</a></p><hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><a href="#t-login" style="color:var(--mut);font-size:13px">دخول مخصص للمعلمين</a><p style="color:var(--mut);font-size:11px">بياناتك وصلاحياتك محفوظة بأمان ومتاحة من أي جهاز.</p></div></div>`
+            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">دخول الطالب</h1><p style="color:var(--mut)">سجّل دخولك لمتابعة دروسك ونتائجك.</p><label for="nm" style="text-align:right">البريد الإلكتروني</label><input id="nm" type="email" autocomplete="username" placeholder="بريدك الإلكتروني" onkeydown="if(event.key==='Enter')doLogin('student')"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="current-password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin('student')"><p style="text-align:left;margin:-4px 0 8px"><a href="#forgot" style="color:var(--pri);font-size:13px">نسيت كلمة المرور؟</a></p><p id="ser" style="color:var(--bad);margin:0 0 10px"></p>${signupNotice ? `<p style="color:var(--ok);background:#e7f9ee;border-radius:10px;padding:10px;font-size:13px">تم إنشاء حسابك بنجاح 🎉 أرسلنا رسالة تأكيد إلى ${esc(signupNotice)}. افتح بريدك واضغط رابط التأكيد ثم سجّل الدخول من هنا.</p>` : ""}<button class="btn" style="width:100%" id="slbtn" onclick="doLogin('student')">دخول إلى المنصة</button><p>ليس لديك حساب؟ <a href="#register" style="color:var(--pri);font-weight:700">إنشاء حساب طالب</a></p><hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><a href="#t-login" style="color:var(--mut);font-size:13px">دخول مخصص للمعلمين</a></div></div>`
             : `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">دخول الطالب</h1><p style="color:var(--mut)">سجّل الدخول باسمك وكلمة المرور الخاصة بك.</p><label for="nm" style="text-align:right">اسم الطالب</label><input id="nm" autocomplete="username" placeholder="اكتب اسمك"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="current-password" placeholder="كلمة المرور"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="doLogin('student')">دخول إلى المنصة</button><p style="margin:16px 0 4px">ليس لديك حساب؟ <a href="#register" style="color:var(--pri);font-weight:700">إنشاء حساب طالب</a></p><hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><a href="#t-login" style="color:var(--mut);font-size:13px">دخول مخصص للمعلمين</a><p style="color:var(--mut);font-size:11px;margin-bottom:0">نسخة تجريبية: الحساب محفوظ على هذا المتصفح فقط.</p></div></div>`;
         },
         register() {
           return backendReady
-            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:18px">إنشاء حساب طالب</h1><p style="color:var(--mut)">بريدك الإلكتروني وكلمة مرور من اختيارك، وتدخلين مباشرة.</p><label for="snm" style="text-align:right">اسم الطالب</label><input id="snm" autocomplete="name" placeholder="الاسم الذي سيظهر في المنصة"><label for="semail" style="text-align:right">البريد الإلكتروني</label><input id="semail" type="email" autocomplete="email" placeholder="بريدك الإلكتروني"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"><label for="spw2" style="text-align:right">تأكيد كلمة المرور</label><input id="spw2" type="password" autocomplete="new-password"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" id="rgbtn" onclick="registerStudent()">إنشاء الحساب</button><p><a href="#login" style="color:var(--pri)">لدي حساب — تسجيل الدخول</a></p><p style="color:var(--mut);font-size:11px">يبدأ التعلم فور إنشاء الحساب، دون أي خطوات إضافية.</p></div></div>`
+            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:18px">إنشاء حساب طالب</h1><p style="color:var(--mut)">بريدك الإلكتروني وكلمة مرور من اختيارك، وتدخل مباشرة.</p><label for="snm" style="text-align:right">اسم الطالب</label><input id="snm" autocomplete="name" placeholder="الاسم الذي سيظهر في المنصة"><label for="semail" style="text-align:right">البريد الإلكتروني</label><input id="semail" type="email" autocomplete="email" placeholder="بريدك الإلكتروني"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"><label for="spw2" style="text-align:right">تأكيد كلمة المرور</label><input id="spw2" type="password" autocomplete="new-password"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" id="rgbtn" onclick="registerStudent()">إنشاء الحساب</button><p><a href="#login" style="color:var(--pri)">لدي حساب — تسجيل الدخول</a></p><p style="color:var(--mut);font-size:11px">يبدأ التعلم فور إنشاء الحساب، دون أي خطوات إضافية.</p></div></div>`
             : `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:18px">إنشاء حساب طالب</h1><p style="color:var(--mut)">أنشئ حساباً باسمك وكلمة مرور خاصة بك.</p><label for="snm" style="text-align:right">اسم الطالب</label><input id="snm" autocomplete="username" placeholder="اسم الطالب"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"><label for="spw2" style="text-align:right">تأكيد كلمة المرور</label><input id="spw2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="registerStudent()">إنشاء الحساب والدخول</button><p><a href="#login" style="color:var(--pri)">لدي حساب بالفعل — تسجيل الدخول</a></p><p style="color:var(--mut);font-size:11px">للتجربة المحلية فقط؛ لا يمكن استخدام هذا الحساب من جهاز آخر.</p></div></div>`;
         },
         forgot() {
-          return `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">استعادة كلمة المرور</h1><p style="color:var(--mut)">أدخلي بريدك الإلكتروني وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.</p><label for="fem" style="text-align:right">البريد الإلكتروني</label><input id="fem" type="email" autocomplete="username" placeholder="بريدك الإلكتروني" onkeydown="if(event.key==='Enter')forgotSubmit()"><p id="fer" style="color:var(--bad);margin:0 0 10px"></p><p id="fok" style="color:var(--ok);margin:0 0 10px"></p><button class="btn" style="width:100%" id="fbtn" onclick="forgotSubmit()">إرسال رابط الاستعادة</button><p><a href="#login" style="color:var(--pri)">العودة لتسجيل الدخول</a></p></div></div>`;
+          return `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">استعادة كلمة المرور</h1><p style="color:var(--mut)">أدخل بريدك الإلكتروني وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.</p><label for="fem" style="text-align:right">البريد الإلكتروني</label><input id="fem" type="email" autocomplete="username" placeholder="بريدك الإلكتروني" onkeydown="if(event.key==='Enter')forgotSubmit()"><p id="fer" style="color:var(--bad);margin:0 0 10px"></p><p id="fok" style="color:var(--ok);margin:0 0 10px"></p><button class="btn" style="width:100%" id="fbtn" onclick="forgotSubmit()">إرسال رابط الاستعادة</button><p><a href="#login" style="color:var(--pri)">العودة لتسجيل الدخول</a></p></div></div>`;
         },
         reset() {
-          return `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">تعيين كلمة مرور جديدة</h1><p style="color:var(--mut)">اختاري كلمة مرور جديدة لحسابك.</p><label for="rpw" style="text-align:right">كلمة المرور الجديدة</label><input id="rpw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل" onkeydown="if(event.key==='Enter')resetSubmit()"><label for="rpw2" style="text-align:right">تأكيد كلمة المرور</label><input id="rpw2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')resetSubmit()"><p id="rer" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" id="rbtn" onclick="resetSubmit()">حفظ كلمة المرور الجديدة</button></div></div>`;
+          return `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">تعيين كلمة مرور جديدة</h1><p style="color:var(--mut)">اختر كلمة مرور جديدة لحسابك.</p><label for="rpw" style="text-align:right">كلمة المرور الجديدة</label><input id="rpw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل" onkeydown="if(event.key==='Enter')resetSubmit()"><label for="rpw2" style="text-align:right">تأكيد كلمة المرور</label><input id="rpw2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')resetSubmit()"><p id="rer" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" id="rbtn" onclick="resetSubmit()">حفظ كلمة المرور الجديدة</button></div></div>`;
         },
         "t-login"() {
           return backendReady
@@ -1126,7 +1126,7 @@
             nxt = L.find((l) => !S.viewed[l.id]);
           return shell(
             "home",
-            `<h1>${esc(S.user)} 👋</h1><div class="grid g4 k"><div class="card stat"><div><span>نسبة إنجاز المنهج</span><b>${p}%</b></div><i>🏆</i></div><div class="card stat"><div><span>الوحدات المكتملة</span><b>${done}</b></div><i>✅</i></div><div class="card stat"><div><span>الدروس التي درستها</span><b>${v}</b></div><i>📖</i></div><div class="card stat"><div><span>المتبقية</span><b>${L.length - v}</b></div><i>⏳</i></div></div><div class="grid g2" style="margin-top:16px"><div class="card"><h2>ماذا بعد؟ 💡</h2>${nxt ? `<p>أكمل الدرس: ${esc(nxt.title)}</p><a class="btn" href="#lesson-${nxt.id}">متابعة التعلم</a>` : L.length ? empty("🎉", "أحسنت! أكملتِ كل الدروس المتاحة", "سيظهر هنا أي درس جديد يضيفه المدرس") : empty("📚", "لا يوجد محتوى لمتابعته", "لم يضف المدرس دروساً بعد")}</div><div class="card"><h2>تطور أدائك</h2>${chart()}</div></div>`,
+            `<h1>${esc(S.user)} 👋</h1><div class="grid g4 k"><div class="card stat"><div><span>نسبة إنجاز المنهج</span><b>${p}%</b></div><i>🏆</i></div><div class="card stat"><div><span>الوحدات المكتملة</span><b>${done}</b></div><i>✅</i></div><div class="card stat"><div><span>الدروس التي درستها</span><b>${v}</b></div><i>📖</i></div><div class="card stat"><div><span>المتبقية</span><b>${L.length - v}</b></div><i>⏳</i></div></div><div class="grid g2" style="margin-top:16px"><div class="card"><h2>ماذا بعد؟ 💡</h2>${nxt ? `<p>أكمل الدرس: ${esc(nxt.title)}</p><a class="btn" href="#lesson-${nxt.id}">متابعة التعلم</a>` : L.length ? empty("🎉", "أحسنت! أكملت كل الدروس المتاحة", "سيظهر هنا أي درس جديد يضيفه المدرس") : empty("📚", "لا يوجد محتوى لمتابعته", "لم يضف المدرس دروساً بعد")}</div><div class="card"><h2>تطور أدائك</h2>${chart()}</div></div>`,
           );
         },
         units() {
@@ -1263,7 +1263,7 @@
           qs = l ? { q: JSON.parse(JSON.stringify(l.questions)), parts: JSON.parse(JSON.stringify(l.parts || [])) } : { q: [], parts: [] };
           return shell(
             "t-add",
-            `<div class="crumb">إدارة المحتوى › ${l ? "تعديل" : "إضافة"} درس</div><h1>${l ? "تعديل" : "إضافة"} درس</h1><div class="card"><label>الوحدة</label><select id="lu">${S.units.map((u) => `<option value="${u.id}" ${l && l.unit.id === u.id ? "selected" : ""}>${esc(u.title)}</option>`).join("")}</select><label>عنوان الدرس</label><input id="lt" value="${esc(l?.title)}"><label>محتوى الدرس</label><textarea id="lc" rows="6" placeholder="اكتب شرح الدرس والنصوص التي تريد عرضها للطلاب...">${esc(l?.content)}</textarea><label>صورة الدرس</label><input id="li" type="file" accept="image/*" onchange="$('#ii').textContent=this.files[0]?this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' MB)':''"><p id="ii" style="color:var(--mut);margin-top:-6px"></p>${l?.hasImage || l?.imageUrl ? '<p style="color:var(--ok);margin-top:-6px">توجد صورة مضافة لهذا الدرس (اختر صورة جديدة لاستبدالها)</p>' : ""}<label>أو رابط صورة</label><input id="liu" dir="ltr" value="${esc(l?.imageUrl)}" placeholder="https://example.com/image.jpg"><label>رفع فيديو من جهازك</label><input id="lf" type="file" accept="video/*" onchange="$('#fi').textContent=this.files[0]?this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' MB)':''"><p id="fi" style="color:var(--mut);margin-top:-6px"></p>${l?.hasFile || l?.videoUrl ? '<p style="color:var(--ok);margin-top:-6px">يوجد فيديو مرفوع لهذا الدرس (اختر ملفاً جديداً لاستبداله)</p>' : ""}<label>أو رابط فيديو (يوتيوب أو Google Drive أو رابط مباشر)</label><input id="lv" dir="ltr" value="${esc(l?.video)}" placeholder="https://www.youtube.com/watch?v=..."><small style="color:var(--mut)">للفيديوهات الأكبر من 50 ميجابايت: ارفعيها على يوتيوب (غير مدرج) أو Google Drive برابط مشاركة عام، والصقي الرابط هنا — روابط يوتيوب العادية وروابط Drive تعمل مباشرة.</small><label>رابط ملف PDF</label><input id="lp" dir="ltr" value="${esc(l?.pdf)}"><h2 style="margin-top:22px">🎧 إدارة البودكاست</h2><label>عنوان البودكاست (اختياري)</label><input id="lpdt" value="${esc(l?.podcastTitle)}" placeholder="مثال: مقدمة في الأيض"><label>وصف الحلقة (اختياري)</label><textarea id="lpdd" rows="3" placeholder="نبذة قصيرة تظهر للطلاب">${esc(l?.podcastDescription)}</textarea><label>رفع ملف صوتي من جهازك (MP3 أو M4A أو WAV، بحد أقصى 50 ميجابايت)</label><input id="lpa" type="file" accept="audio/*" onchange="$('#pai').textContent=this.files[0]?this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' MB)':''"><p id="pai" style="color:var(--mut);margin-top:-6px"></p>${l?.hasPodcast || l?.podcastUrl ? '<p style="color:var(--ok);margin-top:-6px">يوجد ملف بودكاست مرفوع (اختر ملفاً جديداً لاستبداله)</p>' : ""}<label>أو رابط صوتي (رابط MP3 مباشر أو Google Drive)</label><input id="lpd" dir="ltr" value="${esc(l?.podcastUrl || l?.podcast)}" placeholder="https://example.com/podcast.mp3"><small style="color:var(--mut)">تُحفظ الملفات بأمان على الخادم وتكون متاحة للطلاب من أي جهاز.</small><label>النشاط التفاعلي للطلاب</label><textarea id="la" rows="4" placeholder="اكتب تعليمات النشاط هنا...">${esc(l?.activity)}</textarea><label>رابط النشاط التفاعلي (اختياري)</label><input id="lau" dir="ltr" value="${esc(l?.activityUrl)}" placeholder="https://..."> <h2 style="margin-top:22px">📑 أجزاء الدرس</h2><p style="color:var(--mut);margin-top:-6px">قسّمي الدرس إلى أجزاء مرتبة يتنقل بينها الطالب واحداً تلو الآخر.</p><div id="pl"></div><button class="btn o s" onclick="addPart()">＋ إضافة جزء</button><h2 style="margin-top:22px">اختبار نهاية الدرس</h2><div id="ql"></div><button class="btn o s" onclick="addQ()">＋ إضافة سؤال</button><br><br><button class="btn" id="sb" onclick="saveLesson('${l?.id || ""}')">نشر الدرس</button></div>`,
+            `<div class="crumb">إدارة المحتوى › ${l ? "تعديل" : "إضافة"} درس</div><h1>${l ? "تعديل" : "إضافة"} درس</h1><div class="card"><label>الوحدة</label><select id="lu">${S.units.map((u) => `<option value="${u.id}" ${l && l.unit.id === u.id ? "selected" : ""}>${esc(u.title)}</option>`).join("")}</select><label>عنوان الدرس</label><input id="lt" value="${esc(l?.title)}"><label>محتوى الدرس</label><textarea id="lc" rows="6" placeholder="اكتب شرح الدرس والنصوص التي تريد عرضها للطلاب...">${esc(l?.content)}</textarea><label>صورة الدرس</label><input id="li" type="file" accept="image/*" onchange="$('#ii').textContent=this.files[0]?this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' MB)':''"><p id="ii" style="color:var(--mut);margin-top:-6px"></p>${l?.hasImage || l?.imageUrl ? '<p style="color:var(--ok);margin-top:-6px">توجد صورة مضافة لهذا الدرس (اختر صورة جديدة لاستبدالها)</p>' : ""}<label>أو رابط صورة</label><input id="liu" dir="ltr" value="${esc(l?.imageUrl)}" placeholder="https://example.com/image.jpg"><label>رفع فيديو من جهازك</label><input id="lf" type="file" accept="video/*" onchange="$('#fi').textContent=this.files[0]?this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' MB)':''"><p id="fi" style="color:var(--mut);margin-top:-6px"></p>${l?.hasFile || l?.videoUrl ? '<p style="color:var(--ok);margin-top:-6px">يوجد فيديو مرفوع لهذا الدرس (اختر ملفاً جديداً لاستبداله)</p>' : ""}<label>أو رابط فيديو (يوتيوب أو Google Drive أو رابط مباشر)</label><input id="lv" dir="ltr" value="${esc(l?.video)}" placeholder="https://www.youtube.com/watch?v=..."><small style="color:var(--mut)">للفيديوهات الأكبر من 50 ميجابايت: ارفعها على يوتيوب (غير مدرج) أو Google Drive برابط مشاركة عام، والصق الرابط هنا — روابط يوتيوب العادية وروابط Drive تعمل مباشرة.</small><label>رابط ملف PDF</label><input id="lp" dir="ltr" value="${esc(l?.pdf)}"><h2 style="margin-top:22px">🎧 إدارة البودكاست</h2><label>عنوان البودكاست (اختياري)</label><input id="lpdt" value="${esc(l?.podcastTitle)}" placeholder="مثال: مقدمة في الأيض"><label>وصف الحلقة (اختياري)</label><textarea id="lpdd" rows="3" placeholder="نبذة قصيرة تظهر للطلاب">${esc(l?.podcastDescription)}</textarea><label>رفع ملف صوتي من جهازك (MP3 أو M4A أو WAV، بحد أقصى 50 ميجابايت)</label><input id="lpa" type="file" accept="audio/*" onchange="$('#pai').textContent=this.files[0]?this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' MB)':''"><p id="pai" style="color:var(--mut);margin-top:-6px"></p>${l?.hasPodcast || l?.podcastUrl ? '<p style="color:var(--ok);margin-top:-6px">يوجد ملف بودكاست مرفوع (اختر ملفاً جديداً لاستبداله)</p>' : ""}<label>أو رابط صوتي (رابط MP3 مباشر أو Google Drive)</label><input id="lpd" dir="ltr" value="${esc(l?.podcastUrl || l?.podcast)}" placeholder="https://example.com/podcast.mp3"><small style="color:var(--mut)">تُحفظ الملفات بأمان على الخادم وتظهر للطلاب بعد النشر.</small><label>النشاط التفاعلي للطلاب</label><textarea id="la" rows="4" placeholder="اكتب تعليمات النشاط هنا...">${esc(l?.activity)}</textarea><label>رابط النشاط التفاعلي (اختياري)</label><input id="lau" dir="ltr" value="${esc(l?.activityUrl)}" placeholder="https://..."> <h2 style="margin-top:22px">📑 أجزاء الدرس</h2><p style="color:var(--mut);margin-top:-6px">قسّمي الدرس إلى أجزاء مرتبة يتنقل بينها الطالب واحداً تلو الآخر.</p><div id="pl"></div><button class="btn o s" onclick="addPart()">＋ إضافة جزء</button><h2 style="margin-top:22px">اختبار نهاية الدرس</h2><div id="ql"></div><button class="btn o s" onclick="addQ()">＋ إضافة سؤال</button><br><br><button class="btn" id="sb" onclick="saveLesson('${l?.id || ""}')">نشر الدرس</button></div>`,
           );
         },
         "t-students"() {
@@ -1284,7 +1284,7 @@
         const pairs = p.game.pairs;
         const order = pairs.map((x, i) => i);
         for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = order[i]; order[i] = order[j]; order[j] = t; }
-        return `<div class="card"><h2>🎯 طابقي المصطلح بتعريفه</h2><p style="color:var(--mut)">اضغطي على المصطلح ثم على تعريفه الصحيح.</p><div class="row" style="align-items:flex-start;gap:18px;flex-wrap:wrap"><div style="flex:1;min-width:170px">${pairs.map((x, i) => `<div class="opt" id="mt${p.id}_${i}" onclick="mPick('${p.id}','t',${i})">${esc(x.a)}</div>`).join("")}</div><div style="flex:1;min-width:170px">${order.map((i) => `<div class="opt" id="md${p.id}_${i}" onclick="mPick('${p.id}','d',${i})">${esc(pairs[i].b)}</div>`).join("")}</div></div><p id="ms${p.id}" style="color:var(--pri);font-weight:700"></p></div>`;
+        return `<div class="card"><h2>🎯 طابقي المصطلح بتعريفه</h2><p style="color:var(--mut)">اضغط على المصطلح ثم على تعريفه الصحيح.</p><div class="row" style="align-items:flex-start;gap:18px;flex-wrap:wrap"><div style="flex:1;min-width:170px">${pairs.map((x, i) => `<div class="opt" id="mt${p.id}_${i}" onclick="mPick('${p.id}','t',${i})">${esc(x.a)}</div>`).join("")}</div><div style="flex:1;min-width:170px">${order.map((i) => `<div class="opt" id="md${p.id}_${i}" onclick="mPick('${p.id}','d',${i})">${esc(pairs[i].b)}</div>`).join("")}</div></div><p id="ms${p.id}" style="color:var(--pri);font-weight:700"></p></div>`;
       }
       function mPick(pid, kind, i) {
         const s = mst[pid] || (mst[pid] = { t: -1, done: 0 });
@@ -1307,7 +1307,7 @@
             s.done++;
             const total = document.querySelectorAll('[id^="md' + pid + '_"]').length;
             if (s.done === total) {
-              document.getElementById("ms" + pid).textContent = "أحسنتِ! أكملتِ كل المطابقات 🎉";
+              document.getElementById("ms" + pid).textContent = "أحسنت! أكملت كل المطابقات 🎉";
               const gt = "لعبة مطابقة المصطلحات";
               S.results.push({ t: gt, p: 100 });
               save();
@@ -1324,7 +1324,7 @@
       function flashGame(p) {
         fdecks[p.id] = p.game.cards;
         fst[p.id] = 0;
-        return `<div class="card"><h2>🃏 بطاقات تعليمية</h2><p style="color:var(--mut)">اضغطي على البطاقة لقلبها ومعرفة الإجابة.</p><div class="fcard" id="fc${p.id}" onclick="this.classList.toggle('flip')"><div class="fface" id="fcf${p.id}"></div><div class="fface back" id="fcb${p.id}"></div></div><div class="row" style="margin-top:10px;justify-content:center;gap:12px"><button class="btn o s" onclick="fNav('${p.id}',-1)">السابقة</button><span id="fs${p.id}" style="align-self:center"></span><button class="btn o s" onclick="fNav('${p.id}',1)">التالية</button></div></div>`;
+        return `<div class="card"><h2>🃏 بطاقات تعليمية</h2><p style="color:var(--mut)">اضغط على البطاقة لقلبها ومعرفة الإجابة.</p><div class="fcard" id="fc${p.id}" onclick="this.classList.toggle('flip')"><div class="fface" id="fcf${p.id}"></div><div class="fface back" id="fcb${p.id}"></div></div><div class="row" style="margin-top:10px;justify-content:center;gap:12px"><button class="btn o s" onclick="fNav('${p.id}',-1)">السابقة</button><span id="fs${p.id}" style="align-self:center"></span><button class="btn o s" onclick="fNav('${p.id}',1)">التالية</button></div></div>`;
       }
       function fShow(pid) {
         const deck = fdecks[pid], el = document.getElementById("fc" + pid);
@@ -1403,7 +1403,7 @@
           const a = document.createElement("a");
           a.href = u; a.download = name || "file"; a.click();
           setTimeout(() => URL.revokeObjectURL(u), 5000);
-        } catch (e) { alert("تعذر تحميل الملف. تحققي من الاتصال وحاولي مرة أخرى."); }
+        } catch (e) { alert("تعذر تحميل الملف. تحقق من الاتصال وحاول مرة أخرى."); }
       }
       function modal(t, f, ok) {
         const m = document.createElement("div");
@@ -1555,8 +1555,8 @@
         }
         const audioFile = $("#lpa").files[0];
         if (audioFile) {
-          if (!audioFile.type.startsWith("audio/")) return alert("اختاري ملفاً صوتياً صالحاً");
-          if (audioFile.size > MAX_UPLOAD_MB * 1048576) return alert("حجم الملف الصوتي " + (audioFile.size / 1048576).toFixed(1) + " ميجابايت يتجاوز الحد المسموح (" + MAX_UPLOAD_MB + " ميجابايت). صغّري الملف أو استخدمي رابطاً مباشراً.");
+          if (!audioFile.type.startsWith("audio/")) return alert("اختر ملفاً صوتياً صالحاً");
+          if (audioFile.size > MAX_UPLOAD_MB * 1048576) return alert("حجم الملف الصوتي " + (audioFile.size / 1048576).toFixed(1) + " ميجابايت يتجاوز الحد المسموح (" + MAX_UPLOAD_MB + " ميجابايت). صغّر الملف أو استخدم رابطاً مباشراً.");
           saveBtn.disabled = true;
           saveBtn.textContent = "جاري حفظ البودكاست...";
           try {
@@ -1580,9 +1580,9 @@
           await sb.storage.from("lesson-media").remove([d.imagePath]); d.imagePath = "";
         }
         if (f) {
-          if (f.type && !f.type.startsWith("video/")) return alert("اختاري ملف فيديو صالحاً (MP4 مثلاً).");
+          if (f.type && !f.type.startsWith("video/")) return alert("اختر ملف فيديو صالحاً (MP4 مثلاً).");
           if (f.size > MAX_UPLOAD_MB * 1048576)
-            return alert("حجم الفيديو " + (f.size / 1048576).toFixed(1) + " ميجابايت يتجاوز الحد المسموح (" + MAX_UPLOAD_MB + " ميجابايت). صغّري الملف أو ارفعيه على يوتيوب واستخدمي الرابط.");
+            return alert("حجم الفيديو " + (f.size / 1048576).toFixed(1) + " ميجابايت يتجاوز الحد المسموح (" + MAX_UPLOAD_MB + " ميجابايت). صغّر الملف أو ارفعه على يوتيوب واستخدم الرابط.");
           saveBtn.disabled = true;
           saveBtn.textContent = "جاري رفع الفيديو... لا تغلقي الصفحة";
           try { await storeVideo(d, f); }
@@ -1617,7 +1617,7 @@
         if (backendReady) {
           const n = $("#snm").value.trim(), email = $("#semail").value.trim();
           const p = $("#spw").value, p2 = $("#spw2").value, er = $("#ser");
-          if (!n || !email || !email.includes("@")) { er.textContent = "أدخلي الاسم وبريداً إلكترونياً صحيحاً"; return; }
+          if (!n || !email || !email.includes("@")) { er.textContent = "أدخل الاسم وبريداً إلكترونياً صحيحاً"; return; }
           if (p.length < 6) { er.textContent = "كلمة المرور يجب ألا تقل عن 6 أحرف"; return; }
           if (p !== p2) { er.textContent = "كلمتا المرور غير متطابقتين"; return; }
           const rbtn = $("#rgbtn");
@@ -1628,10 +1628,10 @@
           if (error) {
             doneR();
             const m = (error.message || "").toLowerCase();
-            if (m.includes("already registered") || m.includes("already been registered")) er.innerHTML = "هذا البريد مسجل بالفعل. <a href='#login' style='color:var(--pri)'>سجلي الدخول</a> أو استعيدي كلمة المرور من صفحة الدخول.";
-            else if (m.includes("rate") || m.includes("limit")) er.textContent = "وصلنا لحد الرسائل المؤقت. انتظري ساعة ثم حاولي مرة أخرى.";
-            else if (m.includes("password")) er.textContent = "كلمة المرور ضعيفة. استخدمي 6 أحرف على الأقل.";
-            else er.textContent = "تعذر إنشاء الحساب الآن. راجعي البيانات وحاولي مرة أخرى.";
+            if (m.includes("already registered") || m.includes("already been registered")) er.innerHTML = "هذا البريد مسجل بالفعل. <a href='#login' style='color:var(--pri)'>سجّل الدخول</a> أو استعد كلمة المرور من صفحة الدخول.";
+            else if (m.includes("rate") || m.includes("limit")) er.textContent = "وصلنا لحد الرسائل المؤقت. انتظر ساعة ثم حاول مرة أخرى.";
+            else if (m.includes("password")) er.textContent = "كلمة المرور ضعيفة. استخدم 6 أحرف على الأقل.";
+            else er.textContent = "تعذر إنشاء الحساب الآن. راجع البيانات وحاول مرة أخرى.";
             return;
           }
           doneR();
@@ -1665,21 +1665,21 @@
         const email = $("#fem").value.trim().toLowerCase();
         const er = $("#fer"), ok = $("#fok");
         er.textContent = ""; ok.textContent = "";
-        if (!email || !email.includes("@")) { er.textContent = "أدخلي بريداً إلكترونياً صحيحاً"; return; }
+        if (!email || !email.includes("@")) { er.textContent = "أدخل بريداً إلكترونياً صحيحاً"; return; }
         if (email === TEACHER_EMAIL) { er.textContent = "هذا البريد غير مخصص لحسابات الطلاب. تواصلي مع مسؤول المنصة."; return; }
         const btn = $("#fbtn");
         btn.disabled = true; btn.textContent = "جارٍ الإرسال...";
         const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
         btn.disabled = false; btn.textContent = "إرسال رابط الاستعادة";
-        if (error) { er.textContent = "تعذر إرسال الرابط الآن. حاولي مرة أخرى بعد قليل."; return; }
-        ok.textContent = "إذا كان هذا البريد مسجلاً لدينا فقد أرسلنا إليه رابط الاستعادة. راجعي بريدك الوارد.";
+        if (error) { er.textContent = "تعذر إرسال الرابط الآن. حاول مرة أخرى بعد قليل."; return; }
+        ok.textContent = "إذا كان هذا البريد مسجلاً لدينا فقد أرسلنا إليه رابط الاستعادة. راجع بريدك الوارد.";
       }
       async function resendConfirm() {
         const email = $("#nm").value.trim().toLowerCase(), er = $("#ser");
-        if (!email || !email.includes("@")) { er.textContent = "اكتبي بريدك الإلكتروني في الأعلى أولاً"; return; }
+        if (!email || !email.includes("@")) { er.textContent = "اكتب بريدك الإلكتروني في الأعلى أولاً"; return; }
         er.textContent = "جارٍ إرسال رسالة التأكيد...";
         const { error } = await sb.auth.resend({ type: "signup", email });
-        er.textContent = error ? "تعذر الإرسال الآن (ربما تجاوزنا حد الرسائل المؤقت). انتظري ساعة وحاولي مرة أخرى." : "أعدنا إرسال رسالة التأكيد. راجعي بريدك الوارد والرسائل غير المرغوبة.";
+        er.textContent = error ? "تعذر الإرسال الآن (ربما تجاوزنا حد الرسائل المؤقت). انتظر ساعة وحاول مرة أخرى." : "أعدنا إرسال رسالة التأكيد. راجع بريدك الوارد والرسائل غير المرغوبة.";
         if (!error) er.style.color = "var(--ok)"; setTimeout(() => { er.style.color = "var(--bad)"; }, 4000);
       }
       async function resetSubmit() {
@@ -1690,7 +1690,7 @@
         btn.disabled = true; btn.textContent = "جارٍ الحفظ...";
         const { error } = await sb.auth.updateUser({ password: p1 });
         btn.disabled = false; btn.textContent = "حفظ كلمة المرور الجديدة";
-        if (error) { er.textContent = "تعذر حفظ كلمة المرور. أعيدي فتح الرابط من بريدك وحاولي مرة أخرى."; return; }
+        if (error) { er.textContent = "تعذر حفظ كلمة المرور. أعيدي فتح الرابط من بريدك وحاول مرة أخرى."; return; }
         toast("تم تغيير كلمة المرور بنجاح ✅");
         location.hash = "login";
       }
@@ -1703,7 +1703,7 @@
         btn.disabled = true; btn.textContent = "جارٍ الحفظ...";
         const { error } = await sb.auth.updateUser({ password: p1 });
         btn.disabled = false; btn.textContent = "تغيير كلمة المرور";
-        if (error) { er.textContent = "تعذر تغيير كلمة المرور. سجلي الخروج ثم الدخول وحاولي مرة أخرى."; return; }
+        if (error) { er.textContent = "تعذر تغيير كلمة المرور. سجّل الخروج ثم الدخول وحاول مرة أخرى."; return; }
         $("#cpw").value = ""; $("#cpw2").value = "";
         ok.textContent = "تم تغيير كلمة المرور بنجاح.";
         toast("تم تغيير كلمة المرور بنجاح ✅");
@@ -1712,7 +1712,7 @@
         if (backendReady) {
           const email = $("#nm").value.trim().toLowerCase(), password = r === "teacher" ? $("#pw").value : $("#spw").value;
           const er = $(r === "teacher" ? "#er" : "#ser");
-          if (!email || !password) { er.textContent = "أدخلي البريد الإلكتروني وكلمة المرور"; return; }
+          if (!email || !password) { er.textContent = "أدخل البريد الإلكتروني وكلمة المرور"; return; }
           er.textContent = "";
           const btn = $(r === "teacher" ? "#tlbtn" : "#slbtn");
           const done = () => { if (btn) { btn.disabled = false; btn.textContent = r === "teacher" ? "دخول لوحة المعلم" : "دخول إلى المنصة"; } };
@@ -1721,10 +1721,10 @@
           if (error) {
             done();
             const m = (error.message || "").toLowerCase();
-            if (m.includes("email not confirmed")) er.innerHTML = "بريدك غير مؤكد بعد. افتحي رسالة التأكيد في بريدك واضغطي الرابط. <a href='javascript:void(0)' style='color:var(--pri)' onclick='resendConfirm()'>لم تصلك الرسالة؟ إعادة الإرسال</a>";
+            if (m.includes("email not confirmed")) er.innerHTML = "بريدك غير مؤكد بعد. افتح رسالة التأكيد في بريدك واضغط الرابط. <a href='javascript:void(0)' style='color:var(--pri)' onclick='resendConfirm()'>لم تصلك الرسالة؟ إعادة الإرسال</a>";
             else if (m.includes("invalid login")) er.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
-            else if (m.includes("rate")) er.textContent = "محاولات كثيرة. انتظري قليلاً ثم حاولي مرة أخرى.";
-            else er.textContent = "تعذر تسجيل الدخول. راجعي البريد وكلمة المرور.";
+            else if (m.includes("rate")) er.textContent = "محاولات كثيرة. انتظر قليلاً ثم حاول مرة أخرى.";
+            else er.textContent = "تعذر تسجيل الدخول. راجع البريد وكلمة المرور.";
             return;
           }
           const { data: profile } = await sb.from("profiles").select("role").eq("user_id",data.user.id).single();
