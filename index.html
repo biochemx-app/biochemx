@@ -1,0 +1,1636 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>BiochemX</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --pri: #6b4fd6;
+        --pri2: #8a73e8;
+        --soft: #ece8fb;
+        --bg: #f5f3fd;
+        --card: #fff;
+        --side: #3a3944;
+        --tx: #23212e;
+        --mut: #7b7890;
+        --bd: #e4e1f2;
+        --ok: #2fa866;
+        --bad: #d64545;
+        --r: 18px;
+        --sh: 0 6px 20px rgba(80, 60, 160, 0.08);
+        color-scheme: light;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        box-sizing: border-box;
+      }
+
+      :root[data-theme="dark"] {
+        --bg: #1b1a24;
+        --card: #262533;
+        --tx: #f0eefa;
+        --mut: #a29fb8;
+        --bd: #363446;
+        --soft: #322e4c;
+        --side: #14131b;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-padding-top: env(safe-area-inset-top, 0px);
+      }
+      body {
+        margin: 0;
+        font-family: Cairo, Tahoma, sans-serif;
+        background: var(--bg);
+        color: var(--tx);
+        min-height: 100vh;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 22px;
+      }
+      .logo img {
+        width: 1.5em;
+        height: 1.5em;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+      .app {
+        display: flex;
+        min-height: 100vh;
+      }
+      .main {
+        flex: 1;
+        padding: 24px;
+        max-width: 1100px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .side {
+        width: 230px;
+        background: var(--side);
+        color: #fff;
+        padding: 20px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        border-radius: 0 0 0 0;
+      }
+      .side .logo {
+        padding: 6px 10px 18px;
+        color: #fff;
+      }
+      .side a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        color: #d6d4e2;
+        text-decoration: none;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .side a.on {
+        background: var(--pri);
+        color: #fff;
+      }
+      .side a:hover {
+        background: #ffffff18;
+      }
+      .side .sp {
+        flex: 1;
+      }
+      .menu {
+        display: none;
+      }
+      .card {
+        background: var(--card);
+        border-radius: var(--r);
+        box-shadow: var(--sh);
+        padding: 20px;
+        border: 1px solid var(--bd);
+      }
+      .btn {
+        background: var(--pri);
+        color: #fff;
+        border: 0;
+        border-radius: 14px;
+        padding: 11px 22px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+      }
+      .btn.o {
+        background: var(--card);
+        color: var(--pri);
+        border: 1px solid var(--bd);
+      }
+      .btn.d {
+        background: var(--bad);
+      }
+      .btn.s {
+        padding: 7px 14px;
+        font-size: 14px;
+      }
+      .btn:hover {
+        filter: brightness(1.08);
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--bd);
+        background: var(--card);
+        margin-bottom: 12px;
+      }
+      label {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 6px;
+        font-size: 14px;
+      }
+      h1 {
+        font-size: 26px;
+        margin: 0 0 18px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 0 0 12px;
+      }
+      .grid {
+        display: grid;
+        gap: 16px;
+      }
+      .g4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .g3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .g2 {
+        grid-template-columns: 2fr 1fr;
+      }
+      .stat {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .stat b {
+        font-size: 30px;
+        display: block;
+      }
+      .stat span {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .stat i {
+        font-size: 30px;
+        font-style: normal;
+      }
+      .bar {
+        height: 8px;
+        border-radius: 8px;
+        background: var(--soft);
+        overflow: hidden;
+      }
+      .bar div {
+        height: 100%;
+        background: var(--pri);
+        border-radius: 8px;
+      }
+      .empty {
+        text-align: center;
+        padding: 36px 16px;
+        color: var(--mut);
+      }
+      .empty i {
+        font-size: 42px;
+        font-style: normal;
+        display: block;
+        margin-bottom: 8px;
+      }
+      .empty b {
+        display: block;
+        color: var(--tx);
+        font-size: 18px;
+        margin-bottom: 4px;
+      }
+      .hero {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        background: radial-gradient(circle at 20% 20%, var(--soft), var(--bg));
+      }
+      .hero .card {
+        max-width: 460px;
+        width: 100%;
+        text-align: center;
+        padding: 34px;
+      }
+      .tabs {
+        display: flex;
+        gap: 10px;
+        margin: 16px 0;
+        flex-wrap: wrap;
+      }
+      .tabs button {
+        flex: 1;
+        min-width: 110px;
+        padding: 10px;
+        border-radius: 12px;
+        border: 1px solid var(--bd);
+        background: var(--card);
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .tabs button.on {
+        border-color: var(--pri);
+        color: var(--pri);
+        background: var(--soft);
+      }
+      .video {
+        aspect-ratio: 16/9;
+        background: #2b2a36;
+        border-radius: var(--r);
+        display: grid;
+        place-items: center;
+        color: #aaa;
+        overflow: hidden;
+      }
+      .video iframe,
+      .video video {
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+      .audio-player {
+        width: 100%;
+        margin: 10px 0;
+      }
+      .activity-box {
+        background: var(--soft);
+        border: 1px solid var(--bd);
+        border-radius: 14px;
+        padding: 16px;
+      }
+      .lesson-image {
+        margin: 0 0 16px;
+        text-align: center;
+      }
+      .lesson-image img {
+        display: block;
+        width: 100%;
+        max-height: 520px;
+        object-fit: contain;
+        border-radius: var(--r);
+        border: 1px solid var(--bd);
+        background: var(--soft);
+      }
+      .crumb {
+        color: var(--mut);
+        font-size: 13px;
+        margin-bottom: 12px;
+      }
+      .crumb a {
+        color: var(--pri);
+        cursor: pointer;
+      }
+      .opt {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 13px 16px;
+        border: 1px solid var(--bd);
+        border-radius: 12px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        background: var(--card);
+      }
+      .opt.on {
+        border-color: var(--pri);
+        background: var(--soft);
+      }
+      .opt.ok {
+        border-color: var(--ok);
+        background: #2fa86622;
+      }
+      .opt.no {
+        border-color: var(--bad);
+        background: #d6454522;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 10px;
+        height: 150px;
+        padding-top: 10px;
+      }
+      .chart div {
+        flex: 1;
+        background: var(--pri2);
+        border-radius: 6px 6px 0 0;
+        min-height: 4px;
+        position: relative;
+      }
+      .chart span {
+        position: absolute;
+        top: -18px;
+        font-size: 11px;
+        width: 100%;
+        text-align: center;
+      }
+      .mod {
+        position: fixed;
+        inset: 0;
+        background: #0008;
+        display: grid;
+        place-items: center;
+        padding: 16px;
+        z-index: 50;
+      }
+      .mod .card {
+        max-width: 460px;
+        width: 100%;
+      }
+      .ring {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 30px;
+        font-weight: 800;
+        margin: 0 auto;
+      }
+      @media (max-width: 900px) {
+        .g4,
+        .g3 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .g2 {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 760px) {
+        .side {
+          position: fixed;
+          inset: 0 0 0 auto;
+          z-index: 40;
+          transform: translateX(100%);
+          transition: 0.2s;
+          width: 240px;
+        }
+        .side.open {
+          transform: none;
+        }
+        .menu {
+          display: inline-flex;
+          margin-bottom: 12px;
+        }
+        .main {
+          padding: 16px;
+        }
+        .g4,
+        .g3 {
+          grid-template-columns: 1fr;
+        }
+        .g4.k {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 480px) {
+        .hero {
+          padding: 12px;
+        }
+        .hero .card {
+          padding: 22px 16px;
+        }
+        .card {
+          padding: 15px;
+          border-radius: 14px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        h2 {
+          font-size: 18px;
+        }
+        .btn {
+          width: 100%;
+        }
+        .row {
+          align-items: stretch;
+        }
+        .row > .btn,
+        .row > a.btn {
+          width: 100%;
+        }
+        .tabs {
+          gap: 6px;
+        }
+        .tabs button {
+          min-width: 0;
+          font-size: 13px;
+          padding: 9px 6px;
+        }
+        .video {
+          border-radius: 14px;
+        }
+        .side {
+          width: min(86vw, 280px);
+        }
+        input,
+        select,
+        textarea {
+          font-size: 16px;
+        }
+      }
+      @media (min-width: 761px) {
+        .side {
+          inset-inline-start: 0;
+        }
+      }
+      /* تحسينات التجاوب لجميع أحجام الشاشات */
+      .app,
+      .main,
+      .card,
+      .grid,
+      .row {
+        min-width: 0;
+      }
+      .main {
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      p,
+      a,
+      button,
+      label,
+      span,
+      small {
+        overflow-wrap: anywhere;
+      }
+      img,
+      video,
+      iframe,
+      audio {
+        max-width: 100%;
+      }
+      .btn,
+      .tabs button,
+      .side a {
+        min-height: 44px;
+        touch-action: manipulation;
+      }
+      .tabs button {
+        min-width: 0;
+      }
+      @media (min-width: 1200px) {
+        .main {
+          max-width: 1180px;
+          padding: 32px;
+        }
+      }
+      @media (max-width: 900px) {
+        .main {
+          padding: 20px;
+        }
+        .g4,
+        .g3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .g2 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .chart {
+          gap: 6px;
+        }
+      }
+      @media (max-width: 760px) {
+        body {
+          overflow-x: hidden;
+        }
+        .app {
+          display: block;
+        }
+        .main {
+          width: 100%;
+          max-width: none;
+          padding: 16px;
+        }
+        .side {
+          max-width: 88vw;
+          box-shadow: -8px 0 30px #0003;
+        }
+        .row {
+          gap: 8px;
+        }
+        .row > span,
+        .row > div {
+          min-width: 0;
+          max-width: 100%;
+        }
+        .tabs {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .tabs button {
+          width: 100%;
+        }
+        .chart {
+          height: 130px;
+        }
+      }
+      @media (max-width: 560px) {
+        .main {
+          padding: 12px;
+        }
+        .card {
+          padding: 14px;
+        }
+        .grid,
+        .g4,
+        .g3,
+        .g2 {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .g4.k {
+          grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        }
+        .row > .btn,
+        .row > a.btn {
+          flex: 1 1 100%;
+        }
+        .opt {
+          align-items: flex-start;
+          padding: 12px;
+        }
+        .mod {
+          padding: 10px;
+        }
+        .mod .card {
+          max-height: 92vh;
+          overflow-y: auto;
+        }
+      }
+      @media (max-width: 360px) {
+        .main {
+          padding: 8px;
+        }
+        .card {
+          padding: 12px;
+        }
+        h1 {
+          font-size: 20px;
+        }
+        .g4.k {
+          grid-template-columns: minmax(0, 1fr) !important;
+        }
+        .tabs {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          scroll-behavior: auto !important;
+          transition: none !important;
+        }
+      }
+    #bx-toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.bx-toast-msg{background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:10px 18px;border-radius:12px;box-shadow:0 6px 24px var(--sh);opacity:0;transition:opacity .25s;max-width:90vw;text-align:center;font-size:15px}
+.bx-toast-msg.show{opacity:1}
+#bx-tour{position:fixed;inset:0;background:rgba(15,15,25,.55);z-index:10000;display:flex;align-items:center;justify-content:center;padding:18px}
+#bx-tour .tour-card{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:16px;box-shadow:0 12px 40px var(--sh);max-width:460px;width:100%;padding:26px;text-align:center}
+#bx-tour h2{margin:0 0 10px;font-size:20px}
+#bx-tour p{margin:0 0 16px;line-height:1.9;color:var(--mut);font-size:15px}
+#bx-tour .tour-step{font-size:13px;color:var(--mut);margin-bottom:14px}
+#bx-tour .tour-btns{display:flex;gap:8px;justify-content:center}
+#bx-tour .tour-skip{background:none;border:none;color:var(--mut);cursor:pointer;font-size:14px;margin-top:14px;text-decoration:underline;font-family:inherit}
+</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+      // إعدادات Supabase: ضعي هنا Project URL وPublishable/anon key فقط.
+      // لا تضعي service_role أو أي Secret key داخل HTML.
+      const SUPABASE_URL = "https://bvzxnbxvfermuyicdxun.supabase.co";
+      const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Ubvt7CxY-8y5_9KsJzlkOg_NywFH5sm";
+      const sb = window.supabase && SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY
+        ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+            auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
+          }) : null;
+      const backendReady = !!sb;
+      // الوضع المحلي التجريبي غير آمن للنشر ولا يزامن الأجهزة.
+      const TEACHER_SETUP_KEY = "BX-TEACHER-2026";
+      const LOGO =
+        '<img src="data:image/jpeg;base64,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" alt="BiochemX">';
+      let S = {
+        user: null,
+        role: null,
+        units: [],
+        results: [],
+        viewed: {},
+        theme: "auto",
+        teacherSession: null,
+        students: [],
+        uid: null,
+      };
+      try {
+        const t = localStorage.getItem("bx");
+        if (t) S = Object.assign(S, JSON.parse(t));
+      } catch (e) {}
+      if (!Array.isArray(S.students)) S.students = [];
+      const save = () => {
+        try {
+          localStorage.setItem("bx", JSON.stringify(S));
+        } catch (e) {}
+      };
+      const $ = (s) => document.querySelector(s),
+        esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"]/g,
+            (c) =>
+              ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c],
+          );
+      const uid = () => Math.random().toString(36).slice(2, 9);
+      function toast(msg) {
+        let host = document.getElementById("bx-toast");
+        if (!host) { host = document.createElement("div"); host.id = "bx-toast"; document.body.appendChild(host); }
+        const el = document.createElement("div");
+        el.className = "bx-toast-msg show";
+        el.textContent = msg;
+        host.appendChild(el);
+        setTimeout(() => { el.classList.remove("show"); setTimeout(() => el.remove(), 300); }, 4200);
+      }
+      window.alert = (m) => toast(String(m));
+      async function exportBackup() {
+        if (S.role !== "teacher" || !backendReady) return alert("النسخ الاحتياطي متاح للمدرس فقط");
+        const tables = ["units", "lessons", "parts", "profiles", "results", "progress"];
+        const dump = { app: "BiochemX", exported_at: new Date().toISOString() };
+        try {
+          for (const t of tables) {
+            const r = await sb.from(t).select("*");
+            if (r.error) throw new Error(t + ": " + r.error.message);
+            dump[t] = r.data;
+          }
+        } catch (e) { return alert("تعذر إنشاء النسخة الاحتياطية: " + (e.message || e)); }
+        const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "biochemx-backup-" + new Date().toISOString().slice(0, 10) + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+        toast("تم تحميل النسخة الاحتياطية");
+      }
+      const TOUR_STEPS = [
+        { t: "أهلاً بك في BiochemX 👋", d: "هذه جولة سريعة تعرّفك على كل جزء في المنصة خطوة بخطوة. يمكنك تخطيها الآن وإعادة فتحها في أي وقت من زر «جولة في المنصة» في القائمة الجانبية." },
+        { t: "الرئيسية ⌂", d: "صفحتك الرئيسية تعرض ملخص تقدمك: نسبة إنجاز المنهج، عدد الوحدات المكتملة، وعدد الدروس التي درستِها، مع تحليل مبسط لأدائك." },
+        { t: "محتوى المنهج ▤", d: "من هنا تتصفحين الوحدات الدراسية، وكل وحدة تحتوي دروساً مرتبة. اضغطي على الوحدة لعرض دروسها ثم اختاري الدرس الذي تريدين البدء به." },
+        { t: "داخل الدرس 📖", d: "كل درس منظم في تبويبات واضحة: شرح الدرس النصي مع الصور، فيديو الشرح، ملف PDF، حلقة البودكاست الصوتية، والنشاط التفاعلي، وكلها تعمل من أي جهاز." },
+        { t: "أجزاء الدرس 📑", d: "بعض الدروس مقسمة إلى أجزاء قصيرة مرتبة تتنقلين بينها واحداً تلو الآخر، وبعد قراءة كل جزء اضغطي «تحديد الجزء كمكتمل» ليحفظ النظام تقدمك تلقائياً." },
+        { t: "الاختبارات 📝", d: "في نهاية كل درس يوجد اختبار قصير. اختاري إجابتك ثم اضغطي «إنهاء» لتظهر نتيجتك فوراً بالنسبة المئوية، وتُحفظ درجتك في حسابك مباشرة." },
+        { t: "أدائي ↗", d: "صفحة أدائي تجمع كل نتائج اختباراتك ودرجاتك في مكان واحد، لتعرفي نقاط قوتك والدروس التي تحتاج مراجعة." },
+        { t: "ملفي الشخصي ☺ والإعدادات ⚙", d: "من ملفك الشخصي تراجعين بيانات حسابك، ومن الإعدادات تغيّرين مظهر المنصة (فاتح أو داكن أو تلقائي) وتديرين بياناتك المحلية." },
+        { t: "كل شيء محفوظ ☁️", d: "تقدمك ونتائجك محفوظة بأمان في حسابك، وتكملين من أي جهاز بتسجيل الدخول فقط. يمكنك إعادة هذه الجولة متى شئتِ من القائمة الجانبية. بالتوفيق! 🚀" },
+      ];
+      let tourIdx = 0, tourShownOnce = false;
+      function showTour() { tourIdx = 0; drawTour(); }
+      function drawTour() {
+        let host = document.getElementById("bx-tour");
+        if (!host) { host = document.createElement("div"); host.id = "bx-tour"; document.body.appendChild(host); }
+        const st = TOUR_STEPS[tourIdx], last = tourIdx === TOUR_STEPS.length - 1;
+        host.innerHTML = `<div class="tour-card"><h2>${st.t}</h2><p>${st.d}</p><div class="tour-step">${tourIdx + 1} من ${TOUR_STEPS.length}</div><div class="tour-btns">${tourIdx > 0 ? '<button class="btn o s" onclick="tourNav(-1)">السابق</button>' : ""}<button class="btn s" onclick="tourNav(1)">${last ? "ابدئي الآن 🚀" : "التالي"}</button></div><button class="tour-skip" onclick="endTour()">تخطي الجولة</button></div>`;
+      }
+      function tourNav(d) {
+        const n = tourIdx + d;
+        if (n >= TOUR_STEPS.length) return endTour();
+        if (n < 0) return;
+        tourIdx = n; drawTour();
+      }
+      async function saveProfileName() {
+        const name = ($("#pn")?.value || "").trim() || S.user;
+        S.user = name; save(); route();
+        if (backendReady && S.uid) {
+          try { await sb.from("profiles").update({ display_name: name }).eq("user_id", S.uid); }
+          catch (e) { console.warn("profile name save failed", e); }
+        }
+      }
+      async function endTour() {
+        document.getElementById("bx-tour")?.remove();
+        if (S.role !== "student" || !S.uid) return;
+        S.tourSeen = true; save();
+        try { localStorage.setItem("bx-tour-" + S.uid, "1"); } catch (e) {}
+        if (backendReady) {
+          try { await sb.from("profiles").update({ tour_seen: true }).eq("user_id", S.uid); }
+          catch (e) { console.warn("tour flag save failed", e); }
+        }
+      }
+      function maybeTour() {
+        if (tourShownOnce || S.role !== "student" || !S.uid) return;
+        let seen = !!S.tourSeen;
+        try { if (localStorage.getItem("bx-tour-" + S.uid)) seen = true; } catch (e) {}
+        if (seen) return;
+        tourShownOnce = true;
+        showTour();
+      }
+      const idb = () =>
+        new Promise((res, rej) => {
+          const r = indexedDB.open("bxv", 1);
+          r.onupgradeneeded = () => r.result.createObjectStore("v");
+          r.onsuccess = () => res(r.result);
+          r.onerror = () => rej(r.error);
+        });
+      const vput = async (k, b) => {
+        const d = await idb();
+        return new Promise((res, rej) => {
+          const t = d.transaction("v", "readwrite");
+          t.objectStore("v").put(b, k);
+          t.oncomplete = res;
+          t.onerror = () => rej(t.error);
+        });
+      };
+      const vget = async (k) => {
+        const d = await idb();
+        return new Promise((res) => {
+          const q = d.transaction("v").objectStore("v").get(k);
+          q.onsuccess = () => res(q.result);
+          q.onerror = () => res(null);
+        });
+      };
+      const vdel = async (k) => {
+        try {
+          const d = await idb();
+          d.transaction("v", "readwrite").objectStore("v").delete(k);
+        } catch (e) {}
+      };
+      async function uploadSharedMedia(kind, d, f) {
+        const oldPath = d[kind + "Path"] || null;
+        const safeName = (f.name || "file").replace(/[^a-zA-Z0-9._-]/g, "_").slice(-90);
+        const path = `${kind}/${d.id}/${Date.now()}_${safeName}`;
+        const { error } = await sb.storage.from("lesson-media").upload(path, f, {
+          contentType: f.type || "application/octet-stream", upsert: false,
+        });
+        if (error) throw error;
+        d[kind + "Path"] = path;
+        if (oldPath) await sb.storage.from("lesson-media").remove([oldPath]);
+        return path;
+      }
+      async function persistUnitRemote(u) {
+        if (!backendReady) return;
+        const { error } = await sb.from("units").upsert({ id: u.id, title: u.title,
+          sort_order: Math.max(S.units.findIndex(x => x.id === u.id), 0) });
+        if (error) throw error;
+      }
+      async function persistLessonRemote(d, unitId) {
+        if (!backendReady) return;
+        const { data: { user } } = await sb.auth.getUser();
+        const row = { id: d.id, unit_id: unitId, title: d.title, content: d.content || "",
+          image_url: d.imageUrl || "", image_path: d.imagePath || null,
+          video_url: d.videoUrl || "", video_embed: d.video || "", video_path: d.videoPath || null,
+          pdf_url: d.pdf || "", podcast_url: d.podcastUrl || d.podcast || "",
+          podcast_path: d.podcastPath || null, podcast_title: d.podcastTitle || "",
+          podcast_description: d.podcastDescription || "", activity: d.activity || "",
+          activity_url: d.activityUrl || "", questions: d.questions || [],
+          updated_by: user?.id || null };
+        const { error } = await sb.from("lessons").upsert(row);
+        if (error) throw error;
+      }
+      async function persistPartRemote(p, lessonId, order) {
+        if (!backendReady) return;
+        const { data: { user } } = await sb.auth.getUser();
+        const { error } = await sb.from("parts").upsert({ id: p.id, lesson_id: lessonId,
+          title: p.title, content: p.content || "", sort_order: order,
+          updated_by: user?.id || null });
+        if (error) throw error;
+      }
+      async function deletePartsRemote(ids) {
+        if (!backendReady || !ids.length) return;
+        const { error } = await sb.from("parts").delete().in("id", ids);
+        if (error) throw error;
+      }
+      async function loadSharedContent() {
+        if (!backendReady) return;
+        const [{ data: units, error: ue }, { data: rows, error: le }, { data: partRows, error: pe }] = await Promise.all([
+          sb.from("units").select("id,title,sort_order").order("sort_order"),
+          sb.from("lessons").select("*").order("created_at"),
+          sb.from("parts").select("*").order("sort_order"),
+        ]);
+        if (ue) throw ue; if (le) throw le; if (pe) throw pe;
+        S.units = (units || []).map(u => ({ id: u.id, title: u.title,
+          lessons: (rows || []).filter(l => l.unit_id === u.id).map(l => ({
+            id:l.id, title:l.title, content:l.content, imageUrl:l.image_url || "",
+            imagePath:l.image_path || "", hasImage:false,
+            videoUrl:l.video_url || "", videoPath:l.video_path || "", hasFile:false,
+            video:l.video_embed || "", pdf:l.pdf_url || "", podcast:l.podcast_url || "",
+            podcastUrl:l.podcast_url || "", podcastPath:l.podcast_path || "",
+            podcastTitle:l.podcast_title || "", podcastDescription:l.podcast_description || "",
+            hasPodcast:!!l.podcast_path, activity:l.activity || "", activityUrl:l.activity_url || "",
+            questions:Array.isArray(l.questions)?l.questions:[], parts:(partRows||[]).filter(p=>p.lesson_id===l.id).map(p=>({id:p.id,title:p.title,content:p.content})), assetId:"" })) }));
+        save();
+      }
+      async function applyRemoteSession(user) {
+        if (!user) { S.user=null; S.role=null; S.teacherSession=null; route(); return; }
+        const { data: profile, error } = await sb.from("profiles").select("role,display_name,tour_seen").eq("user_id",user.id).single();
+        if (error || !profile) { S.user=null; S.role=null; route(); alert("تعذر تحميل صلاحيات الحساب. تأكدي من إعداد قاعدة البيانات."); return; }
+        S.user = profile.display_name || user.email || "مستخدم";
+        S.role = profile.role;
+        S.tourSeen = !!profile.tour_seen;
+        S.teacherSession = profile.role === "teacher" ? user.id : null;
+        try { await loadSharedContent(); } catch(e) { alert("تعذر تحميل المحتوى المشترك: " + (e.message || e)); }
+        S.uid = user.id;
+        if (S.role === "student") {
+          try {
+            const [{ data: rs }, { data: pv }] = await Promise.all([
+              sb.from("results").select("title,percent").order("created_at"),
+              sb.from("progress").select("item_id"),
+            ]);
+            S.results = (rs || []).map(r => ({ t: r.title, p: r.percent }));
+            S.viewed = {};
+            (pv || []).forEach(r => { S.viewed[r.item_id] = true; });
+          } catch(e) { console.warn("progress load failed", e); }
+        }
+        save(); route(); maybeTour();
+      }
+      async function initializeBackend() {
+        if (!backendReady) { route(); return; }
+        S.user=null; S.role=null; S.teacherSession=null;
+        route();
+        const { data, error } = await sb.auth.getSession();
+        if (error) { alert("تعذر الاتصال بالخادم: " + error.message); return; }
+        await applyRemoteSession(data.session?.user || null);
+        sb.auth.onAuthStateChange((event, session) => {
+          if (event === "SIGNED_OUT") { S.user=null; S.role=null; S.teacherSession=null; route(); }
+          else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED")
+            setTimeout(() => applyRemoteSession(session?.user || null), 0);
+        });
+        const refreshStudentContent = async () => {
+          if (S.role !== "student" || document.visibilityState === "hidden") return;
+          try { await loadSharedContent(); route(); } catch(e) { console.warn("Content refresh failed", e); }
+        };
+        setInterval(refreshStudentContent, 30000);
+        addEventListener("focus", refreshStudentContent);
+      }
+      async function storeVideo(d, f) {
+        if (backendReady) {
+          try { await uploadSharedMedia("video", d, f); d.hasFile = false; d.videoUrl = ""; return true; }
+          catch(e) { console.error(e); return false; }
+        }
+        let a = null;
+        try {
+          if (window.claude && claude.use) a = await claude.use("assets");
+        } catch (e) {}
+        if (a && f.size <= 20 * 1048576) {
+          try {
+            const r = await a.upload(f);
+            if (r && r.url) {
+              d.videoUrl = r.url;
+              d.assetId = r.id;
+              d.hasFile = false;
+              return true;
+            }
+          } catch (e) {}
+        }
+        try {
+          await vput(d.id, f);
+          d.hasFile = true;
+          d.videoUrl = "";
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      async function storeImage(d, f) {
+        if (!f || !f.type.startsWith("image/")) return false;
+        if (backendReady) {
+          try { await uploadSharedMedia("image", d, f); d.hasImage = false; d.imageUrl = ""; return true; }
+          catch(e) { console.error(e); return false; }
+        }
+        if (f.size > 10 * 1048576) return false;
+        try {
+          await vput("image:" + d.id, f);
+          d.hasImage = true;
+          d.imageUrl = "";
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+      async function vrm(l) {
+        if (backendReady) {
+          const paths = [l.imagePath, l.videoPath, l.podcastPath].filter(Boolean);
+          if (paths.length) await sb.storage.from("lesson-media").remove(paths);
+        }
+        vdel(l.id);
+        vdel("image:" + l.id);
+        vdel("audio:" + l.id);
+        if (l.assetId)
+          try {
+            const a = await claude.use("assets");
+            a && a.delete(l.assetId);
+          } catch (e) {}
+      }
+      const hash = async (p, s) =>
+        [
+          ...new Uint8Array(
+            await crypto.subtle.digest(
+              "SHA-256",
+              new TextEncoder().encode(s + p),
+            ),
+          ),
+        ]
+          .map((x) => x.toString(16).padStart(2, "0"))
+          .join("");
+      async function chPw() {
+        const o = $("#op").value,
+          n = $("#np").value;
+        if ((await hash(o, S.tpw.s)) !== S.tpw.h)
+          return alert("كلمة المرور الحالية غير صحيحة");
+        if (n.length < 6) return alert("كلمة المرور 6 أحرف على الأقل");
+        const s = uid() + uid();
+        S.tpw = { s, h: await hash(n, s) };
+        save();
+        $("#op").value = $("#np").value = "";
+        alert("تم تغيير كلمة المرور");
+      }
+      const lessons = () =>
+        S.units.flatMap((u) => u.lessons.map((l) => ({ ...l, unit: u })));
+      const findL = (id) => lessons().find((l) => l.id === id);
+      let tab = "explain",
+        qs = {};
+      const empty = (ic, t, s = "", act = "") =>
+        `<div class="empty"><i>${ic}</i><b>${t}</b>${s}${act}</div>`;
+      const NS = [
+        ["home", "الرئيسية", "⌂"],
+        ["units", "محتوى المنهج", "▤"],
+        ["performance", "أدائي", "↗"],
+        ["profile", "ملفي الشخصي", "☺"],
+        ["settings", "الإعدادات", "⚙"],
+      ];
+      const NT = [
+        ["t-home", "الرئيسية", "⌂"],
+        ["t-content", "إدارة المحتوى", "▤"],
+        ["t-add", "إضافة درس", "＋"],
+        ["t-students", "الطلاب", "☺"],
+        ["settings", "الإعدادات", "⚙"],
+      ];
+      function shell(r, body) {
+        const nav = S.role === "teacher" ? NT : NS;
+        return `<div class="app"><nav class="side" id="side"><div class="logo">${LOGO}BiochemX</div>${nav.map((n) => `<a class="${r === n[0] ? "on" : ""}" href="#${n[0]}"><span>${n[2]}</span>${n[1]}</a>`).join("")}${S.role === "student" ? '<a onclick="showTour()"><span>✦</span>جولة في المنصة</a>' : ""}<div class="sp"></div><a onclick="logout()">⎋ تسجيل الخروج</a></nav><main class="main"><button class="btn o s menu" onclick="$('#side').classList.toggle('open')">☰ القائمة</button>${body}</main></div>`;
+      }
+      async function logout() {
+        if (backendReady) await sb.auth.signOut();
+        S.user = null;
+        S.role = null;
+        S.teacherSession = null;
+        save();
+        location.hash = "login";
+      }
+      function pct() {
+        const L = lessons();
+        return L.length
+          ? Math.round(
+              (L.filter((l) => S.viewed[l.id]).length / L.length) * 100,
+            )
+          : 0;
+      }
+      async function loadStudentsAdmin() {
+        const box = $("#students-box");
+        if (!box) return;
+        try {
+          const [{ data: studs, error: se }, { data: rs, error: re }, { data: pv, error: pve }] = await Promise.all([
+            sb.from("profiles").select("user_id,display_name,created_at").eq("role", "student").order("created_at"),
+            sb.from("results").select("user_id,title,percent,created_at").order("created_at"),
+            sb.from("progress").select("user_id,item_id"),
+          ]);
+          if (se) throw se; if (re) throw re; if (pve) throw pve;
+          if (!document.getElementById("students-box")) return;
+          box.innerHTML = (studs || []).length
+            ? studs.map((st) => {
+                const stR = (rs || []).filter((r) => r.user_id === st.user_id);
+                const viewedCount = (pv || []).filter((r) => r.user_id === st.user_id).length;
+                const avg = stR.length ? Math.round(stR.reduce((a, r) => a + r.percent, 0) / stR.length) : null;
+                return `<div class="card" style="margin-bottom:12px"><div class="row"><h2 style="margin:0">☺ ${esc(st.display_name || "طالب")}</h2><span style="color:var(--mut)">${viewedCount} عنصر مكتمل${avg !== null ? " · متوسط " + avg + "%" : ""}</span></div>${stR.length ? stR.slice().reverse().slice(0, 10).map((r) => `<div class="row" style="padding:6px 0;border-top:1px solid var(--bd)"><span>${esc(r.title)}</span><b>${r.percent}%</b></div>`).join("") : '<p style="color:var(--mut)">لا توجد نتائج اختبارات بعد</p>'}</div>`;
+              }).join("")
+            : `<div class="card">${empty("☺", "لا يوجد طلاب بعد", "سيظهر الطلاب ونتائجهم هنا عند تسجيلهم")}</div>`;
+        } catch (e) {
+          if (document.getElementById("students-box"))
+            box.innerHTML = `<div class="card">${empty("⚠️", "تعذر تحميل بيانات الطلاب", esc(e.message || e))}</div>`;
+        }
+      }
+      const R = {
+        login() {
+          return backendReady
+            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">دخول الطالب</h1><p style="color:var(--mut)">الحساب يعمل من أي جهاز بعد تأكيد البريد.</p><label for="nm" style="text-align:right">البريد الإلكتروني</label><input id="nm" type="email" autocomplete="username" placeholder="name@example.com"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="current-password" placeholder="كلمة المرور"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="doLogin('student')">دخول إلى المنصة</button><p>ليس لديك حساب؟ <a href="#register" style="color:var(--pri);font-weight:700">إنشاء حساب طالب</a></p><hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><a href="#t-login" style="color:var(--mut);font-size:13px">دخول مخصص للمعلمين</a><p style="color:var(--mut);font-size:11px">بياناتك وصلاحياتك محفوظة بأمان ومتاحة من أي جهاز.</p></div></div>`
+            : `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">دخول الطالب</h1><p style="color:var(--mut)">سجّل الدخول باسمك وكلمة المرور الخاصة بك.</p><label for="nm" style="text-align:right">اسم الطالب</label><input id="nm" autocomplete="username" placeholder="اكتب اسمك"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="current-password" placeholder="كلمة المرور"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="doLogin('student')">دخول إلى المنصة</button><p style="margin:16px 0 4px">ليس لديك حساب؟ <a href="#register" style="color:var(--pri);font-weight:700">إنشاء حساب طالب</a></p><hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><a href="#t-login" style="color:var(--mut);font-size:13px">دخول مخصص للمعلمين</a><p style="color:var(--mut);font-size:11px;margin-bottom:0">نسخة تجريبية: الحساب محفوظ على هذا المتصفح فقط.</p></div></div>`;
+        },
+        register() {
+          return backendReady
+            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:18px">إنشاء حساب طالب</h1><label for="snm" style="text-align:right">اسم الطالب</label><input id="snm" autocomplete="name" placeholder="الاسم الذي سيظهر في المنصة"><label for="semail" style="text-align:right">البريد الإلكتروني</label><input id="semail" type="email" autocomplete="email" placeholder="name@example.com"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"><label for="spw2" style="text-align:right">تأكيد كلمة المرور</label><input id="spw2" type="password" autocomplete="new-password"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="registerStudent()">إنشاء الحساب</button><p><a href="#login" style="color:var(--pri)">لدي حساب — تسجيل الدخول</a></p><p style="color:var(--mut);font-size:11px">قد يُطلب تأكيد البريد قبل أول دخول.</p></div></div>`
+            : `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:18px">إنشاء حساب طالب</h1><p style="color:var(--mut)">أنشئ حساباً باسمك وكلمة مرور خاصة بك.</p><label for="snm" style="text-align:right">اسم الطالب</label><input id="snm" autocomplete="username" placeholder="اسم الطالب"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"><label for="spw2" style="text-align:right">تأكيد كلمة المرور</label><input id="spw2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="registerStudent()">إنشاء الحساب والدخول</button><p><a href="#login" style="color:var(--pri)">لدي حساب بالفعل — تسجيل الدخول</a></p><p style="color:var(--mut);font-size:11px">للتجربة المحلية فقط؛ لا يمكن استخدام هذا الحساب من جهاز آخر.</p></div></div>`;
+        },
+        "t-login"() {
+          return backendReady
+            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:16px">دخول المدرس</h1><p style="color:var(--mut)">حسابات المعلمين تُنشأ/تُرقّى بواسطة مسؤول المنصة.</p><label style="text-align:right">بريد المعلم</label><input id="nm" type="email" autocomplete="username" placeholder="teacher@example.com"><label style="text-align:right">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password"><p id="er" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="doLogin('teacher')">دخول لوحة المعلم</button><p><a href="#login" style="color:var(--pri)">العودة لدخول الطالب</a></p></div></div>`
+            : `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:16px">دخول المدرس فقط</h1><p style="color:var(--mut)">هذه الصفحة مخصصة للمدرس. أدخل رمز التفعيل وكلمة المرور.</p><input id="nm" placeholder="اسم المدرس" autocomplete="username"><input id="tk" type="password" placeholder="رمز تفعيل المدرس" autocomplete="off"><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password">${S.tpw ? "" : '<input id="pw2" type="password" placeholder="إنشاء كلمة مرور جديدة (6 أحرف على الأقل)" autocomplete="new-password">'}<p id="er" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="doLogin('teacher')">${S.tpw ? "دخول لوحة المدرس ←" : "تفعيل حساب المدرس والدخول"}</button><p style="color:var(--mut);font-size:12px">لا يمكن للطلاب فتح لوحة الإدارة بدون بيانات المدرس.</p><a href="#login" style="color:var(--pri)">العودة لدخول الطالب</a></div></div>`;
+        },
+        welcome() {
+          return `<div class="hero"><div class="card"><h1>مرحباً بك<br>${esc(S.user)}!</h1><p style="color:var(--mut)">أنت الآن في الصف الأول الثانوي</p><a class="btn" href="#home">الانتقال إلى لوحة التحكم ←</a></div></div>`;
+        },
+        home() {
+          const L = lessons(),
+            v = L.filter((l) => S.viewed[l.id]).length,
+            p = pct(),
+            done = S.units.filter(
+              (u) => u.lessons.length && u.lessons.every((l) => S.viewed[l.id]),
+            ).length,
+            nxt = L.find((l) => !S.viewed[l.id]);
+          return shell(
+            "home",
+            `<h1>${esc(S.user)} 👋</h1><div class="grid g4 k"><div class="card stat"><div><span>نسبة إنجاز المنهج</span><b>${p}%</b></div><i>🏆</i></div><div class="card stat"><div><span>الوحدات المكتملة</span><b>${done}</b></div><i>✅</i></div><div class="card stat"><div><span>الدروس التي درستها</span><b>${v}</b></div><i>📖</i></div><div class="card stat"><div><span>المتبقية</span><b>${L.length - v}</b></div><i>⏳</i></div></div><div class="grid g2" style="margin-top:16px"><div class="card"><h2>ماذا بعد؟ 💡</h2>${nxt ? `<p>أكمل الدرس: ${esc(nxt.title)}</p><a class="btn" href="#lesson-${nxt.id}">متابعة التعلم</a>` : empty("📚", "لا يوجد محتوى لمتابعته", "لم يضف المدرس دروساً بعد")}</div><div class="card"><h2>تطور أدائك</h2>${chart()}</div></div>`,
+          );
+        },
+        units() {
+          return shell(
+            "units",
+            `<h1>الوحدات الدراسية</h1>${
+              S.units.length
+                ? `<div class="grid g3">${S.units
+                    .map((u, i) => {
+                      const n = u.lessons.length,
+                        d = u.lessons.filter((l) => S.viewed[l.id]).length,
+                        p = n ? Math.round((d / n) * 100) : 0;
+                      return `<div class="card"><div style="font-size:40px">🧬</div><h2>الوحدة ${i + 1}: ${esc(u.title)}</h2><div class="row"><b>${p}%</b><span style="color:var(--mut)">${n} دروس</span></div><div class="bar"><div style="width:${p}%"></div></div><br><a class="btn s" href="#unit-${u.id}">${p == 100 ? "عرض الدروس" : "متابعة"}</a></div>`;
+                    })
+                    .join("")}</div>`
+                : `<div class="card">${empty("🧪", "لا توجد وحدات مضافة بعد", "سيتم عرض الوحدات هنا عندما يضيفها المدرس")}</div>`
+            }`,
+          );
+        },
+        unit(id) {
+          const u = S.units.find((x) => x.id === id);
+          if (!u) return R.units();
+          return shell(
+            "units",
+            `<div class="crumb"><a href="#units">الوحدات</a> › ${esc(u.title)}</div><h1>${esc(u.title)}</h1>${u.lessons.length ? u.lessons.map((l) => `<a class="card row" style="margin-bottom:10px;text-decoration:none;color:inherit" href="#lesson-${l.id}"><b>${esc(l.title)}</b><span>${S.viewed[l.id] ? "✅" : "←"}</span></a>`).join("") : `<div class="card">${empty("📘", "لم تتم إضافة دروس حتى الآن")}</div>`}<br><a class="btn o" href="#exam-${u.id}">📝 اختبار الوحدة</a>`,
+          );
+        },
+        lesson(id) {
+          const l = findL(id);
+          if (!l) return R.units();
+          const T = [
+            ["explain", "شرح الدرس"],
+            ["parts", "📑 الأجزاء"],
+            ["podcast", "🎧 البودكاست"],
+            ["activity", "🎯 النشاط التفاعلي"],
+            ["quiz", "📝 اختبار نهاية الدرس"],
+            ["files", "ملفات ومرفقات"],
+          ];
+          let b =
+            tab === "explain"
+              ? `<div class="card">${l.content ? `<p style="white-space:pre-wrap">${esc(l.content)}</p>` : empty("📄", "لا يوجد شرح مضاف لهذا الدرس")}<br><button class="btn s" onclick="mark('${l.id}')">${S.viewed[l.id] ? "✅ تم إكمال الدرس" : "تحديد الدرس كمكتمل"}</button></div>`
+              : tab === "parts"
+                ? `<div class="card"><h2>📑 أجزاء الدرس</h2>${l.parts && l.parts.length ? l.parts.map((p, i) => `<a class="card row" style="display:flex;margin:8px 0;text-decoration:none;color:inherit" href="#part-${l.id}-${p.id}"><span>${S.viewed[p.id] ? "✅" : "▫️"} الجزء ${i + 1}: ${esc(p.title)}</span><b style="color:var(--pri)">‹</b></a>`).join("") : empty("📑", "لا توجد أجزاء مضافة لهذا الدرس")}</div>`
+              : tab === "podcast"
+                ? `<div class="card"><h2>🎧 ${esc(l.podcastTitle || "بودكاست الدرس")}</h2>${l.podcastDescription ? `<p style="white-space:pre-wrap;color:var(--mut)">${esc(l.podcastDescription)}</p>` : ""}${l.podcastUrl ? `<audio class="audio-player" controls preload="metadata" src="${esc(l.podcastUrl)}"></audio>` : l.hasPodcast ? `<audio class="audio-player" id="podcast-player" controls preload="metadata"></audio><p id="podcast-status" style="color:var(--mut)">جاري تحميل البودكاست من هذا الجهاز...</p>` : l.podcast ? `<audio class="audio-player" controls preload="metadata" src="${esc(l.podcast)}"></audio>` : empty("🎧", "لا يوجد بودكاست مضاف لهذا الدرس")}<p style="color:var(--mut)">استمع إلى البودكاست ثم انتقل إلى اختبار نهاية الدرس.</p></div>`
+                : tab === "activity"
+                  ? `<div class="card"><h2>🎯 نشاط تفاعلي</h2>${l.activity ? `<div class="activity-box"><p style="white-space:pre-wrap">${esc(l.activity)}</p>${l.activityUrl ? `<a class="btn" target="_blank" rel="noopener" href="${esc(l.activityUrl)}">فتح النشاط التفاعلي ↗</a>` : ""}</div>` : empty("🎯", "لا يوجد نشاط مضاف لهذا الدرس")}</div>`
+                  : tab === "quiz"
+                    ? quiz(l.questions, "q" + l.id, "#lesson-" + l.id)
+                    : `<div class="card">${l.pdf ? `<a class="btn o" target="_blank" rel="noopener" href="${esc(l.pdf)}">📎 فتح الملف</a>` : empty("📎", "لا توجد ملفات مرفقة")}</div>`;
+          return shell(
+            "units",
+            `<div class="crumb"><a href="#units">الوحدات</a> › <a href="#unit-${l.unit.id}">${esc(l.unit.title)}</a></div><h1>${esc(l.title)}</h1>${l.imageUrl || l.hasImage || l.imagePath ? `<div class="lesson-image" id="ibox">${l.imageUrl ? `<img src="${esc(l.imageUrl)}" alt="${esc(l.title)}">` : "جاري تحميل صورة الدرس..."}</div>` : ""}<div class="video" id="vbox">${l.videoUrl ? `<video controls playsinline preload="metadata" src="${esc(l.videoUrl)}"></video>` : l.hasFile || l.videoPath ? "جاري تحميل الفيديو..." : l.video ? `<iframe allowfullscreen src="${esc(l.video)}"></iframe>` : "▶ لم يتم رفع فيديو لهذا الدرس"}</div><div class="tabs">${T.map((t) => `<button class="${tab === t[0] ? "on" : ""}" onclick="tab='${t[0]}';route()">${t[1]}</button>`).join("")}</div>${b}`,
+          );
+        },
+        part(arg) {
+          const dash = arg.lastIndexOf("-");
+          const l = findL(arg.slice(0, dash));
+          const p = l && (l.parts || []).find((x) => x.id === arg.slice(dash + 1));
+          if (!l || !p) return R.units();
+          const idx = l.parts.indexOf(p),
+            prev = l.parts[idx - 1],
+            next = l.parts[idx + 1];
+          return shell(
+            "units",
+            `<div class="crumb"><a href="#units">الوحدات</a> › <a href="#unit-${l.unit.id}">${esc(l.unit.title)}</a> › <a href="#lesson-${l.id}">${esc(l.title)}</a></div><h1>الجزء ${idx + 1}: ${esc(p.title)}</h1><div class="card">${p.content ? `<p style="white-space:pre-wrap">${esc(p.content)}</p>` : empty("📄", "لا يوجد محتوى لهذا الجزء")}<br><button class="btn s" onclick="mark('${p.id}')">${S.viewed[p.id] ? "✅ تم إكمال الجزء" : "تحديد الجزء كمكتمل"}</button></div><div class="row" style="margin-top:10px">${prev ? `<a class="btn o s" href="#part-${l.id}-${prev.id}">الجزء السابق</a>` : ""}${next ? `<a class="btn o s" href="#part-${l.id}-${next.id}">الجزء التالي</a>` : ""}<a class="btn o s" href="#lesson-${l.id}">رجوع للدرس</a></div>`,
+          );
+        },
+        exam(id) {
+          const u = S.units.find((x) => x.id === id);
+          if (!u) return R.units();
+          const Q = u.lessons.flatMap((l) => l.questions);
+          return shell(
+            "units",
+            `<div class="crumb"><a href="#units">الوحدات</a> › ${esc(u.title)}</div><h1>📝 الاختبار النهائي للوحدة: ${esc(u.title)}</h1>${quiz(Q, "e" + u.id, "#unit-" + u.id, u)}`,
+          );
+        },
+        performance() {
+          const r = S.results;
+          return shell(
+            "performance",
+            `<h1>أدائي في المنصة</h1><div class="grid g3"><div class="card"><div class="ring" style="background:conic-gradient(var(--pri) ${pct() * 3.6}deg,var(--soft) 0)"><span style="background:var(--card);border-radius:50%;width:90px;height:90px;display:grid;place-items:center">${pct()}%</span></div><p style="text-align:center">إجمالي الإنجاز</p></div><div class="card stat"><div><span>الاختبارات المنجزة</span><b>${r.length}</b></div></div><div class="card stat"><div><span>متوسط النتائج</span><b>${r.length ? Math.round(r.reduce((a, x) => a + x.p, 0) / r.length) : 0}%</b></div></div></div><div class="card" style="margin-top:16px"><h2>تطور الأداء</h2>${chart()}</div><div class="card" style="margin-top:16px"><h2>النتائج</h2>${
+              r.length
+                ? r
+                    .slice()
+                    .reverse()
+                    .map(
+                      (x) =>
+                        `<div class="row" style="padding:8px 0;border-bottom:1px solid var(--bd)"><span>${esc(x.t)}</span><b>${x.p}%</b></div>`,
+                    )
+                    .join("")
+                : empty("🏅", "لا توجد نتائج بعد")
+            }</div>`,
+          );
+        },
+        profile() {
+          return shell(
+            "profile",
+            `<h1>ملفي الشخصي</h1><div class="card" style="max-width:520px"><div class="ring" style="background:var(--soft);font-size:44px">☺</div><h2 style="text-align:center">${esc(S.user)}</h2><p style="text-align:center;color:var(--mut)">${S.role === "teacher" ? "مدرس" : "الصف الأول الثانوي"}</p><label>الاسم</label><input id="pn" value="${esc(S.user)}"><button class="btn" onclick="saveProfileName()">حفظ البيانات</button></div>`,
+          );
+        },
+        settings() {
+          return shell(
+            "settings",
+            `<h1>الإعدادات</h1><div class="card" style="max-width:520px">${S.role === "teacher" && S.tpw ? '<label>تغيير كلمة مرور المدرس</label><input id="op" type="password" placeholder="كلمة المرور الحالية"><input id="np" type="password" placeholder="كلمة المرور الجديدة (6 أحرف على الأقل)"><button class="btn o" onclick="chPw()" style="margin-bottom:16px">تغيير كلمة المرور</button><br>' : ""}${S.role === "teacher" ? '<label>النسخ الاحتياطي</label><button class="btn o" onclick="exportBackup()" style="margin-bottom:16px">⬇ تحميل نسخة احتياطية لكل البيانات (JSON)</button><br>' : ""}<label>المظهر</label><select onchange="S.theme=this.value;save();theme()"><option value="auto" ${S.theme == "auto" ? "selected" : ""}>تلقائي</option><option value="light" ${S.theme == "light" ? "selected" : ""}>فاتح</option><option value="dark" ${S.theme == "dark" ? "selected" : ""}>داكن</option></select><button class="btn d" onclick="if(S.role!=='teacher')return alert('هذا الخيار للمدرس فقط');if(confirm('مسح كل البيانات المحلية؟')){localStorage.removeItem('bx');location.hash='login';location.reload()}">مسح البيانات المحلية</button></div>`,
+          );
+        },
+        "t-home"() {
+          const L = lessons();
+          return shell(
+            "t-home",
+            `<h1>مرحباً مستر ${esc(S.user)} 👋</h1><div class="grid g4 k"><div class="card stat"><div><span>الوحدات</span><b>${S.units.length}</b></div><i>▤</i></div><div class="card stat"><div><span>الدروس</span><b>${L.length}</b></div><i>📖</i></div><div class="card stat"><div><span>الأسئلة</span><b>${L.reduce((a, l) => a + l.questions.length, 0)}</b></div><i>❓</i></div><div class="card stat"><div><span>الاختبارات المنجزة</span><b>${S.results.length}</b></div><i>🏅</i></div></div><div class="card" style="margin-top:16px"><h2>تحليل الأداء</h2>${chart()}</div>`,
+          );
+        },
+        "t-content"() {
+          return shell(
+            "t-content",
+            `<div class="row"><h1>إدارة المحتوى</h1><div><button class="btn o" onclick="addUnit()">＋ وحدة</button> <a class="btn" href="#t-add">＋ درس</a></div></div>${S.units.length ? S.units.map((u) => `<div class="card" style="margin-bottom:14px"><div class="row"><h2>${esc(u.title)}</h2><div><button class="btn o s" onclick="editUnit('${u.id}')">تعديل</button> <button class="btn d s" onclick="delUnit('${u.id}')">حذف</button></div></div>${u.lessons.length ? u.lessons.map((l) => `<div class="row" style="padding:8px 0;border-top:1px solid var(--bd)"><span>${esc(l.title)} <small style="color:var(--mut)">(${l.questions.length} أسئلة${l.podcast || l.podcastUrl || l.hasPodcast ? " · 🎧 بودكاست" : ""}${l.activity ? " · 🎯 نشاط" : ""})</small></span><span><a class="btn o s" href="#t-add-${l.id}">تعديل</a> <button class="btn d s" onclick="delLesson('${u.id}','${l.id}')">حذف</button></span></div>`).join("") : '<p style="color:var(--mut)">لا توجد دروس في هذه الوحدة</p>'}</div>`).join("") : `<div class="card">${empty("🧪", "لا توجد وحدات مضافة بعد", "ابدأ بإضافة وحدة ثم الدروس")}</div>`}`,
+          );
+        },
+        "t-add"(id) {
+          const l = id ? findL(id) : null;
+          if (!S.units.length)
+            return shell(
+              "t-add",
+              `<div class="card">${empty("🧪", "أضف وحدة أولاً", "", '<br><button class="btn" onclick="addUnit()">＋ إضافة وحدة</button>')}</div>`,
+            );
+          qs = l ? { q: JSON.parse(JSON.stringify(l.questions)), parts: JSON.parse(JSON.stringify(l.parts || [])) } : { q: [], parts: [] };
+          return shell(
+            "t-add",
+            `<div class="crumb">إدارة المحتوى › ${l ? "تعديل" : "إضافة"} درس</div><h1>${l ? "تعديل" : "إضافة"} درس</h1><div class="card"><label>الوحدة</label><select id="lu">${S.units.map((u) => `<option value="${u.id}" ${l && l.unit.id === u.id ? "selected" : ""}>${esc(u.title)}</option>`).join("")}</select><label>عنوان الدرس</label><input id="lt" value="${esc(l?.title)}"><label>محتوى الدرس</label><textarea id="lc" rows="6" placeholder="اكتب شرح الدرس والنصوص التي تريد عرضها للطلاب...">${esc(l?.content)}</textarea><label>صورة الدرس</label><input id="li" type="file" accept="image/*" onchange="$('#ii').textContent=this.files[0]?this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' MB)':''"><p id="ii" style="color:var(--mut);margin-top:-6px"></p>${l?.hasImage || l?.imageUrl ? '<p style="color:var(--ok);margin-top:-6px">توجد صورة مضافة لهذا الدرس (اختر صورة جديدة لاستبدالها)</p>' : ""}<label>أو رابط صورة</label><input id="liu" dir="ltr" value="${esc(l?.imageUrl)}" placeholder="https://example.com/image.jpg"><label>رفع فيديو من جهازك</label><input id="lf" type="file" accept="video/*" onchange="$('#fi').textContent=this.files[0]?this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' MB)':''"><p id="fi" style="color:var(--mut);margin-top:-6px"></p>${l?.hasFile || l?.videoUrl ? '<p style="color:var(--ok);margin-top:-6px">يوجد فيديو مرفوع لهذا الدرس (اختر ملفاً جديداً لاستبداله)</p>' : ""}<label>أو رابط فيديو (Embed)</label><input id="lv" dir="ltr" value="${esc(l?.video)}" placeholder="https://www.youtube.com/embed/..."><label>رابط ملف PDF</label><input id="lp" dir="ltr" value="${esc(l?.pdf)}"><h2 style="margin-top:22px">🎧 إدارة البودكاست</h2><label>عنوان البودكاست (اختياري)</label><input id="lpdt" value="${esc(l?.podcastTitle)}" placeholder="مثال: مقدمة في الأيض"><label>وصف الحلقة (اختياري)</label><textarea id="lpdd" rows="3" placeholder="نبذة قصيرة تظهر للطلاب">${esc(l?.podcastDescription)}</textarea><label>رفع ملف صوتي من جهازك (MP3 أو M4A أو WAV، بحد أقصى 20 ميجابايت)</label><input id="lpa" type="file" accept="audio/*" onchange="$('#pai').textContent=this.files[0]?this.files[0].name+' ('+(this.files[0].size/1048576).toFixed(1)+' MB)':''"><p id="pai" style="color:var(--mut);margin-top:-6px"></p>${l?.hasPodcast || l?.podcastUrl ? '<p style="color:var(--ok);margin-top:-6px">يوجد ملف بودكاست مرفوع (اختر ملفاً جديداً لاستبداله)</p>' : ""}<label>أو رابط مباشر لملف صوتي</label><input id="lpd" dir="ltr" value="${esc(l?.podcastUrl || l?.podcast)}" placeholder="https://example.com/podcast.mp3"><small style="color:var(--mut)">تُحفظ الملفات بأمان على الخادم وتكون متاحة للطلاب من أي جهاز.</small><label>النشاط التفاعلي للطلاب</label><textarea id="la" rows="4" placeholder="اكتب تعليمات النشاط هنا...">${esc(l?.activity)}</textarea><label>رابط النشاط التفاعلي (اختياري)</label><input id="lau" dir="ltr" value="${esc(l?.activityUrl)}" placeholder="https://..."> <h2 style="margin-top:22px">📑 أجزاء الدرس</h2><p style="color:var(--mut);margin-top:-6px">قسّمي الدرس إلى أجزاء مرتبة يتنقل بينها الطالب واحداً تلو الآخر.</p><div id="pl"></div><button class="btn o s" onclick="addPart()">＋ إضافة جزء</button><h2 style="margin-top:22px">اختبار نهاية الدرس</h2><div id="ql"></div><button class="btn o s" onclick="addQ()">＋ إضافة سؤال</button><br><br><button class="btn" id="sb" onclick="saveLesson('${l?.id || ""}')">نشر الدرس</button></div>`,
+          );
+        },
+        "t-students"() {
+          return shell(
+            "t-students",
+            `<h1>الطلاب</h1><div id="students-box"><div class="card">${empty("⏳", "جاري تحميل بيانات الطلاب...")}</div></div>`,
+          );
+        },
+      };
+      function chart() {
+        const r = S.results.slice(-7);
+        return r.length
+          ? `<div class="chart">${r.map((x) => `<div style="height:${Math.max(x.p, 3)}%"><span>${x.p}%</span></div>`).join("")}</div>`
+          : empty("📈", "لا توجد نتائج بعد", "ستظهر نتائج الاختبارات هنا");
+      }
+      function quiz(Q, key, back, u) {
+        if (!Q.length)
+          return `<div class="card">${empty("❓", "لا توجد أسئلة مضافة بعد")}</div>`;
+        const s = qs[key] || (qs[key] = { i: 0, a: [], done: false });
+        if (s.done) {
+          const c = Q.filter((q, i) => s.a[i] === q.ans).length,
+            p = Math.round((c / Q.length) * 100);
+          return `<div class="card" style="text-align:center"><h2>نتيجتك في الاختبار</h2><div style="font-size:48px;font-weight:800;color:var(--pri)">${p}%</div><p>${c} من ${Q.length}</p><a class="btn o" href="${back}">رجوع</a> <button class="btn" onclick="delete qs['${key}'];route()">إعادة</button></div>`;
+        }
+        const q = Q[s.i];
+        return `<div class="card"><div class="row"><span>السؤال ${s.i + 1} من ${Q.length}</span></div><div class="bar"><div style="width:${((s.i + 1) / Q.length) * 100}%"></div></div><h2 style="margin-top:16px">${esc(q.q)}</h2>${q.opts.map((o, j) => `<div class="opt ${s.a[s.i] === j ? "on" : ""}" onclick="pick('${key}',${j})">◯ ${esc(o)}</div>`).join("")}<button class="btn" onclick="nextQ('${key}',${Q.length},'${esc(u ? "اختبار نهاية الوحدة: " + u.title : "اختبار نهاية الدرس")}')">${s.i + 1 < Q.length ? "→ التالي" : "إنهاء"}</button></div>`;
+      }
+      function pick(k, j) {
+        qs[k].a[qs[k].i] = j;
+        route();
+      }
+      function nextQ(k, n, t) {
+        const s = qs[k];
+        if (s.a[s.i] == null) return;
+        if (s.i + 1 < n) s.i++;
+        else {
+          s.done = true;
+          const Q =
+            k[0] == "q"
+              ? findL(k.slice(1)).questions
+              : S.units
+                  .find((u) => u.id === k.slice(1))
+                  .lessons.flatMap((l) => l.questions);
+          const pctDone = Math.round(
+            (Q.filter((q, i) => s.a[i] === q.ans).length / n) * 100,
+          );
+          S.results.push({ t, p: pctDone });
+          if (backendReady && S.uid)
+            sb.from("results").insert({ user_id: S.uid, title: t, percent: pctDone })
+              .then(({ error }) => { if (error) console.warn("result sync failed", error); });
+          save();
+        }
+        route();
+      }
+      function mark(id) {
+        S.viewed[id] = !S.viewed[id];
+        save();
+        if (backendReady && S.uid) {
+          const req = S.viewed[id]
+            ? sb.from("progress").upsert({ user_id: S.uid, item_id: id })
+            : sb.from("progress").delete().eq("user_id", S.uid).eq("item_id", id);
+          req.then(({ error }) => { if (error) console.warn("progress sync failed", error); });
+        }
+        route();
+      }
+      function modal(t, f, ok) {
+        const m = document.createElement("div");
+        m.className = "mod";
+        m.innerHTML = `<div class="card"><h2>${t}</h2>${f}<div class="row"><button class="btn" id="mo">حفظ</button><button class="btn o" id="mc">إلغاء</button></div></div>`;
+        document.body.append(m);
+        m.querySelector("#mc").onclick = () => m.remove();
+        m.querySelector("#mo").onclick = async () => {
+          const v = m.querySelector("input").value.trim();
+          if (v) {
+            try { await ok(v); m.remove(); save(); route(); }
+            catch (e) { alert("تعذر حفظ التغيير: " + (e.message || e)); }
+          }
+        };
+      }
+      function addUnit() {
+        modal("وحدة جديدة", '<input placeholder="اسم الوحدة" autofocus>', async (v) => {
+          const u={id:uid(),title:v,lessons:[]}; if(backendReady) await persistUnitRemote(u); S.units.push(u);
+        });
+      }
+      function editUnit(id) {
+        const u = S.units.find((x) => x.id === id);
+        modal(
+          "تعديل الوحدة",
+          `<input value="${esc(u.title)}">`,
+          async (v) => { const old=u.title; u.title=v; try { await persistUnitRemote(u); } catch(e) { u.title=old; throw e; } },
+        );
+      }
+      async function delUnit(id) {
+        if (!confirm("حذف الوحدة وكل دروسها؟")) return;
+        if (backendReady) { const {error}=await sb.from("units").delete().eq("id",id); if(error) return alert("تعذر حذف الوحدة: "+error.message); }
+        const unit=S.units.find(u=>u.id===id); if(unit) for(const l of unit.lessons) await vrm(l);
+        S.units=S.units.filter(u=>u.id!==id); save(); route();
+      }
+      async function delLesson(u, l) {
+        if (!confirm("حذف الدرس؟")) return;
+        const lesson=findL(l) || {id:l};
+        if (backendReady) { const {error}=await sb.from("lessons").delete().eq("id",l); if(error) return alert("تعذر حذف الدرس: "+error.message); }
+        await vrm(lesson); const x=S.units.find(a=>a.id===u); x.lessons=x.lessons.filter(a=>a.id!==l); save(); route();
+      }
+      function drawQ() {
+        $("#ql").innerHTML = qs.q
+          .map(
+            (q, i) =>
+              `<div class="card" style="margin-bottom:10px"><input placeholder="نص السؤال" value="${esc(q.q)}" oninput="qs.q[${i}].q=this.value">${q.opts.map((o, j) => `<div class="row" style="flex-wrap:nowrap"><input type="radio" name="r${i}" style="width:auto" ${q.ans === j ? "checked" : ""} onchange="qs.q[${i}].ans=${j}"><input placeholder="الاختيار ${j + 1}" value="${esc(o)}" oninput="qs.q[${i}].opts[${j}]=this.value"></div>`).join("")}<button class="btn d s" onclick="qs.q.splice(${i},1);drawQ()">حذف السؤال</button></div>`,
+          )
+          .join("");
+      }
+      function addQ() {
+        qs.q.push({ q: "", opts: ["", "", "", ""], ans: 0 });
+        drawQ();
+      }
+      function drawParts() {
+        const box = $("#pl");
+        if (!box) return;
+        box.innerHTML = (qs.parts || [])
+          .map(
+            (p, i) =>
+              `<div class="card" style="margin-bottom:10px"><div class="row"><b>الجزء ${i + 1}</b><button class="btn d s" onclick="qs.parts.splice(${i},1);drawParts()">حذف الجزء</button></div><input placeholder="عنوان الجزء" value="${esc(p.title)}" oninput="qs.parts[${i}].title=this.value"><textarea rows="3" placeholder="محتوى الجزء: شرح أو نقاط أو أمثلة..." oninput="qs.parts[${i}].content=this.value">${esc(p.content)}</textarea></div>`,
+          )
+          .join("");
+      }
+      function addPart() {
+        qs.parts.push({ id: uid(), title: "", content: "" });
+        drawParts();
+      }
+      async function saveLesson(id) {
+        const t = $("#lt").value.trim();
+        if (!t) return alert("أدخل عنوان الدرس");
+        const old = id ? findL(id) : null,
+          f = $("#lf").files[0],
+          imageFile = $("#li").files[0],
+          saveBtn = $("#sb");
+        const d = {
+          id: id || uid(),
+          title: t,
+          content: $("#lc").value,
+          hasImage: !!(old && old.hasImage) && !$("#liu").value.trim(),
+          imageUrl: $("#liu").value.trim(), imagePath: old?.imagePath || "",
+          hasFile: !!(old && old.hasFile), videoPath: old?.videoPath || "",
+          videoUrl: old?.videoUrl || "",
+          assetId: old?.assetId || "",
+          video: $("#lv").value.trim(),
+          pdf: $("#lp").value.trim(),
+          podcast: "",
+          podcastUrl: $("#lpd").value.trim(),
+          podcastTitle: $("#lpdt").value.trim(),
+          podcastDescription: $("#lpdd").value.trim(),
+          hasPodcast: !!(old && old.hasPodcast) && !$("#lpd").value.trim(),
+          podcastPath: old?.podcastPath || "",
+          activity: $("#la").value.trim(),
+          activityUrl: $("#lau").value.trim(),
+          questions: qs.q.filter(
+            (q) => q.q.trim() && q.opts.every((o) => o.trim()),
+          ),
+          parts: (qs.parts || [])
+            .filter((p) => p.title.trim())
+            .map((p) => ({ id: p.id || uid(), title: p.title.trim(), content: p.content || "" })),
+        };
+        if (imageFile) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = "جاري حفظ الصورة...";
+          if (!(await storeImage(d, imageFile))) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "نشر الدرس";
+            return alert("تعذر حفظ الصورة. استخدم صورة أقل من 10 ميجا");
+          }
+        }
+        const audioFile = $("#lpa").files[0];
+        if (audioFile) {
+          if (!audioFile.type.startsWith("audio/")) return alert("اختاري ملفاً صوتياً صالحاً");
+          if (audioFile.size > 20 * 1048576) return alert("حجم الملف الصوتي يجب ألا يتجاوز 20 ميجابايت");
+          saveBtn.disabled = true;
+          saveBtn.textContent = "جاري حفظ البودكاست...";
+          try {
+            if (backendReady) {
+              await uploadSharedMedia("podcast", d, audioFile);
+            } else await vput("audio:" + d.id, audioFile);
+            d.hasPodcast = true;
+            d.podcastUrl = "";
+          } catch (e) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "نشر الدرس";
+            return alert("تعذر حفظ الملف الصوتي في التخزين المحلي");
+          }
+        } else if (d.podcastUrl) {
+          d.hasPodcast = false;
+          if (old?.podcastPath && backendReady) await sb.storage.from("lesson-media").remove([old.podcastPath]);
+          d.podcastPath = "";
+          vdel("audio:" + d.id);
+        }
+        if (backendReady && !imageFile && d.imageUrl && d.imagePath) {
+          await sb.storage.from("lesson-media").remove([d.imagePath]); d.imagePath = "";
+        }
+        if (f) {
+          saveBtn.disabled = true;
+          saveBtn.textContent = "جاري رفع الفيديو... لا تغلقي الصفحة";
+          if (!(await storeVideo(d, f))) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "نشر الدرس";
+            return alert(
+              "تعذر رفع الفيديو. جرّبي ملفاً أقل من 20 ميجا أو استخدمي رابطاً",
+            );
+          }
+        }
+        S.units.forEach(
+          (u) => (u.lessons = u.lessons.filter((l) => l.id !== d.id)),
+        );
+        if (backendReady && !f && d.video && d.videoPath) {
+          await sb.storage.from("lesson-media").remove([d.videoPath]); d.videoPath = "";
+        }
+        const targetUnit = S.units.find((u) => u.id === $("#lu").value);
+        if (backendReady) {
+          try {
+            await persistLessonRemote(d, targetUnit.id);
+            const oldPartIds = ((old && old.parts) || []).map(p => p.id);
+            const keepIds = d.parts.map(p => p.id);
+            await deletePartsRemote(oldPartIds.filter(x => !keepIds.includes(x)));
+            for (let pi = 0; pi < d.parts.length; pi++) await persistPartRemote(d.parts[pi], d.id, pi);
+          }
+          catch (e) { saveBtn.disabled=false; saveBtn.textContent="نشر الدرس"; return alert("فشل حفظ المحتوى في قاعدة البيانات: " + e.message); }
+        }
+        targetUnit.lessons.push(d);
+        save();
+        location.hash = "t-content";
+      }
+      async function registerStudent() {
+        if (backendReady) {
+          const n = $("#snm").value.trim(), email = $("#semail").value.trim();
+          const p = $("#spw").value, p2 = $("#spw2").value, er = $("#ser");
+          if (!n || !email) { er.textContent = "أدخلي الاسم والبريد الإلكتروني"; return; }
+          if (p.length < 6) { er.textContent = "كلمة المرور يجب ألا تقل عن 6 أحرف"; return; }
+          if (p !== p2) { er.textContent = "كلمتا المرور غير متطابقتين"; return; }
+          const { data, error } = await sb.auth.signUp({ email, password:p,
+            options:{ data:{ display_name:n, requested_role:"student" } } });
+          if (error) { er.textContent = error.message; return; }
+          if (data.session) await applyRemoteSession(data.user);
+          else { alert("تم إنشاء الحساب. افتحي رسالة تأكيد البريد ثم سجّلي الدخول."); location.hash="login"; }
+          return;
+        }
+        const n = $("#snm").value.trim();
+        const p = $("#spw").value;
+        const p2 = $("#spw2").value;
+        const er = $("#ser");
+        if (!n) { er.textContent = "اكتب اسم الطالب"; return $("#snm").focus(); }
+        if (n.length < 2) { er.textContent = "الاسم يجب أن يتكون من حرفين على الأقل"; return; }
+        if (p.length < 6) { er.textContent = "كلمة المرور يجب ألا تقل عن 6 أحرف"; return $("#spw").focus(); }
+        if (p !== p2) { er.textContent = "كلمتا المرور غير متطابقتين"; return $("#spw2").focus(); }
+        if (S.students.some((x) => x.name.toLocaleLowerCase() === n.toLocaleLowerCase())) {
+          er.textContent = "يوجد حساب بهذا الاسم على هذا المتصفح؛ سجّل الدخول أو استخدم اسماً آخر";
+          return;
+        }
+        const salt = uid() + uid() + uid();
+        S.students.push({ name: n, salt, hash: await hash(p, salt) });
+        S.user = n;
+        S.role = "student";
+        S.teacherSession = null;
+        save();
+        location.hash = "welcome";
+      }
+      async function doLogin(r) {
+        if (backendReady) {
+          const email = $("#nm").value.trim(), password = r === "teacher" ? $("#pw").value : $("#spw").value;
+          const er = $(r === "teacher" ? "#er" : "#ser");
+          if (!email || !password) { er.textContent = "أدخلي البريد الإلكتروني وكلمة المرور"; return; }
+          const { data, error } = await sb.auth.signInWithPassword({ email, password });
+          if (error) { er.textContent = "تعذر تسجيل الدخول. راجعي البريد وكلمة المرور."; return; }
+          const { data: profile } = await sb.from("profiles").select("role").eq("user_id",data.user.id).single();
+          if (r === "teacher" && profile?.role !== "teacher") {
+            await sb.auth.signOut(); er.textContent = "هذا الحساب غير مفعّل كحساب معلم."; return;
+          }
+          if (r === "student" && profile?.role !== "student") {
+            await sb.auth.signOut(); er.textContent = "هذا الدخول مخصص لحسابات الطلاب."; return;
+          }
+          await applyRemoteSession(data.user);
+          location.hash = r === "teacher" ? "t-home" : "welcome";
+          return;
+        }
+        const n = $("#nm").value.trim();
+        if (!n) return $("#nm").focus();
+        if (r === "teacher") {
+          const p = $("#pw").value;
+          const key = $("#tk").value.trim();
+          const er = $("#er");
+          if (key !== TEACHER_SETUP_KEY)
+            return (er.textContent = "رمز تفعيل المدرس غير صحيح");
+          if (p.length < 6)
+            return (er.textContent = "كلمة المرور لازم تكون 6 أحرف على الأقل");
+          if (!S.tpw) {
+            if (p !== $("#pw2").value)
+              return (er.textContent = "كلمتا المرور غير متطابقتين");
+            const sl = uid() + uid();
+            S.tpw = { s: sl, h: await hash(p, sl) };
+          } else {
+            if ((S.lock || 0) > Date.now())
+              return (er.textContent =
+                "محاولات كثيرة، انتظر 30 ثانية ثم حاول مرة أخرى");
+            if ((await hash(p, S.tpw.s)) !== S.tpw.h) {
+              S.fail = (S.fail || 0) + 1;
+              if (S.fail >= 5) {
+                S.lock = Date.now() + 30000;
+                S.fail = 0;
+              }
+              save();
+              return (er.textContent = "كلمة مرور المدرس غير صحيحة");
+            }
+            S.fail = 0;
+          }
+          S.teacherSession = uid() + uid() + Date.now();
+        } else {
+          const p = $("#spw").value;
+          const er = $("#ser");
+          const account = S.students.find((x) => x.name.toLocaleLowerCase() === n.toLocaleLowerCase());
+          if (!account) {
+            er.textContent = "لا يوجد حساب بهذا الاسم. أنشئ حساب طالب أولاً.";
+            return;
+          }
+          if ((await hash(p, account.salt)) !== account.hash) {
+            er.textContent = "كلمة المرور غير صحيحة";
+            return;
+          }
+          // تسجيل الطالب ينهي أي جلسة مدرس مفتوحة على نفس المتصفح.
+          S.teacherSession = null;
+        }
+        S.user = n;
+        S.role = r;
+        save();
+        location.hash = r === "teacher" ? "t-home" : "welcome";
+      }
+
+      function theme() {
+        const r = document.documentElement;
+        S.theme === "auto"
+          ? r.removeAttribute("data-theme")
+          : (r.dataset.theme = S.theme);
+      }
+      function route() {
+        theme();
+        let h = location.hash.slice(1) || "login";
+        const pub = ["login", "register", "t-login"];
+        if (!S.user && !pub.includes(h)) {
+          h = "login";
+        }
+        let [n, ...rest] = h.split("-");
+        let name = h,
+          arg;
+        for (const k of [
+          "t-add",
+          "t-login",
+          "t-home",
+          "t-content",
+          "t-students",
+        ]) {
+          if (h === k) name = k;
+          else if (h.startsWith(k + "-")) {
+            name = k;
+            arg = h.slice(k.length + 1);
+          }
+        }
+        if (!R[name]) {
+          const i = h.indexOf("-");
+          name = h.slice(0, i < 0 ? h.length : i);
+          arg = i < 0 ? undefined : h.slice(i + 1);
+        }
+        if (!R[name]) name = "login";
+        if (
+          name.startsWith("t-") &&
+          name !== "t-login" &&
+          !(S.role === "teacher" && S.teacherSession && (backendReady || S.tpw))
+        )
+          name = "t-login";
+        if (
+          S.role === "teacher" &&
+          !name.startsWith("t-") &&
+          !["settings", "profile", "login"].includes(name)
+        )
+          name = "t-home";
+        if (S.role === "student" && name.startsWith("t-") && name !== "t-login")
+          name = "home";
+        $("#root").innerHTML = R[name](arg);
+        if (name === "t-add" && $("#ql")) { drawQ(); drawParts(); }
+        if (name === "t-students" && backendReady) loadStudentsAdmin();
+        if (name === "lesson") {
+          const l = findL(arg);
+          const loadMedia = async (path, localKey, target, type) => {
+            const box=$(target); if(!box) return;
+            try {
+              let blob=null;
+              if(path && backendReady) { const {data,error}=await sb.storage.from("lesson-media").download(path); if(error) throw error; blob=data; }
+              else if(localKey) blob=await vget(localKey);
+              if(!blob) throw new Error("missing");
+              const url=URL.createObjectURL(blob);
+              if(type==="image") box.innerHTML=`<img src="${url}" alt="${esc(l.title)}">`;
+              if(type==="audio") { const player=$("#podcast-player"); if(player) player.src=url; $("#podcast-status")?.remove(); }
+              if(type==="video") { box.innerHTML=""; const v=document.createElement("video"); v.controls=true; v.playsInline=true; v.src=url; box.append(v); }
+            } catch(e) { const status=type==="audio"?$("#podcast-status"):box; if(status) status.textContent="تعذر تحميل الملف الصوتي/الوسيط"; }
+          };
+          if (l && (l.imagePath || l.hasImage)) loadMedia(l.imagePath,"image:"+l.id,"#ibox","image");
+          if (l && (l.podcastPath || l.hasPodcast) && tab === "podcast") loadMedia(l.podcastPath,"audio:"+l.id,"#podcast-player","audio");
+          if (l && (l.videoPath || l.hasFile)) loadMedia(l.videoPath,l.id,"#vbox","video");
+        }
+        scrollTo(0, 0);
+      }
+      addEventListener("hashchange", () => {
+        tab = "explain";
+        route();
+      });
+      initializeBackend();
+    </script>
+  </body>
+</html>
