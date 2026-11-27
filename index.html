@@ -767,7 +767,8 @@
         }
       }
       function maybeTour() {
-        if (tourShownOnce || S.role !== "student" || !S.uid) return;
+        const tr = location.hash.replace("#", "").split("?")[0];
+        if (tourShownOnce || S.recovery || ["login", "signup", "forgot", "reset", ""].includes(tr) || S.role !== "student" || !S.uid) return;
         let seen = !!S.tourSeen;
         try { if (localStorage.getItem("bx-tour-" + S.uid)) seen = true; } catch (e) {}
         if (seen) return;
@@ -898,12 +899,14 @@
         route();
         const { data, error } = await sb.auth.getSession();
         if (error) { alert("تعذر الاتصال بالخادم: " + error.message); return; }
-        await applyRemoteSession(data.session?.user || null);
         sb.auth.onAuthStateChange((event, session) => {
+          if (event === "PASSWORD_RECOVERY") { S.recovery = true; location.hash = "reset"; return; }
           if (event === "SIGNED_OUT") { S.user=null; S.role=null; S.teacherSession=null; route(); }
           else if (event === "SIGNED_IN" || event === "TOKEN_REFRESHED")
             setTimeout(() => applyRemoteSession(session?.user || null), 0);
         });
+        if (location.hash.includes("type=recovery")) { S.recovery = true; location.hash = "reset"; return; }
+        await applyRemoteSession(data.session?.user || null);
         const refreshStudentContent = async () => {
           if (S.role !== "student" || document.visibilityState === "hidden") return;
           try { await loadSharedContent(); route(); } catch(e) { console.warn("Content refresh failed", e); }
@@ -1061,7 +1064,7 @@
       const R = {
         login() {
           return backendReady
-            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">دخول الطالب</h1><p style="color:var(--mut)">الحساب يعمل من أي جهاز بعد تأكيد البريد.</p><label for="nm" style="text-align:right">البريد الإلكتروني</label><input id="nm" type="email" autocomplete="username" placeholder="name@example.com"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="current-password" placeholder="كلمة المرور"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="doLogin('student')">دخول إلى المنصة</button><p>ليس لديك حساب؟ <a href="#register" style="color:var(--pri);font-weight:700">إنشاء حساب طالب</a></p><hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><a href="#t-login" style="color:var(--mut);font-size:13px">دخول مخصص للمعلمين</a><p style="color:var(--mut);font-size:11px">بياناتك وصلاحياتك محفوظة بأمان ومتاحة من أي جهاز.</p></div></div>`
+            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">دخول الطالب</h1><p style="color:var(--mut)">الحساب يعمل من أي جهاز بعد تأكيد البريد.</p><label for="nm" style="text-align:right">البريد الإلكتروني</label><input id="nm" type="email" autocomplete="username" placeholder="name@example.com" onkeydown="if(event.key==='Enter')doLogin('student')"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="current-password" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin('student')"><p style="text-align:left;margin:-4px 0 8px"><a href="#forgot" style="color:var(--pri);font-size:13px">نسيتِ كلمة المرور؟</a></p><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" id="slbtn" onclick="doLogin('student')">دخول إلى المنصة</button><p>ليس لديك حساب؟ <a href="#register" style="color:var(--pri);font-weight:700">إنشاء حساب طالب</a></p><hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><a href="#t-login" style="color:var(--mut);font-size:13px">دخول مخصص للمعلمين</a><p style="color:var(--mut);font-size:11px">بياناتك وصلاحياتك محفوظة بأمان ومتاحة من أي جهاز.</p></div></div>`
             : `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">دخول الطالب</h1><p style="color:var(--mut)">سجّل الدخول باسمك وكلمة المرور الخاصة بك.</p><label for="nm" style="text-align:right">اسم الطالب</label><input id="nm" autocomplete="username" placeholder="اكتب اسمك"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="current-password" placeholder="كلمة المرور"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="doLogin('student')">دخول إلى المنصة</button><p style="margin:16px 0 4px">ليس لديك حساب؟ <a href="#register" style="color:var(--pri);font-weight:700">إنشاء حساب طالب</a></p><hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><a href="#t-login" style="color:var(--mut);font-size:13px">دخول مخصص للمعلمين</a><p style="color:var(--mut);font-size:11px;margin-bottom:0">نسخة تجريبية: الحساب محفوظ على هذا المتصفح فقط.</p></div></div>`;
         },
         register() {
@@ -1069,9 +1072,15 @@
             ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:18px">إنشاء حساب طالب</h1><label for="snm" style="text-align:right">اسم الطالب</label><input id="snm" autocomplete="name" placeholder="الاسم الذي سيظهر في المنصة"><label for="semail" style="text-align:right">البريد الإلكتروني</label><input id="semail" type="email" autocomplete="email" placeholder="name@example.com"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"><label for="spw2" style="text-align:right">تأكيد كلمة المرور</label><input id="spw2" type="password" autocomplete="new-password"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="registerStudent()">إنشاء الحساب</button><p><a href="#login" style="color:var(--pri)">لدي حساب — تسجيل الدخول</a></p><p style="color:var(--mut);font-size:11px">قد يُطلب تأكيد البريد قبل أول دخول.</p></div></div>`
             : `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:18px">إنشاء حساب طالب</h1><p style="color:var(--mut)">أنشئ حساباً باسمك وكلمة مرور خاصة بك.</p><label for="snm" style="text-align:right">اسم الطالب</label><input id="snm" autocomplete="username" placeholder="اسم الطالب"><label for="spw" style="text-align:right">كلمة المرور</label><input id="spw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"><label for="spw2" style="text-align:right">تأكيد كلمة المرور</label><input id="spw2" type="password" autocomplete="new-password" placeholder="أعد كتابة كلمة المرور"><p id="ser" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="registerStudent()">إنشاء الحساب والدخول</button><p><a href="#login" style="color:var(--pri)">لدي حساب بالفعل — تسجيل الدخول</a></p><p style="color:var(--mut);font-size:11px">للتجربة المحلية فقط؛ لا يمكن استخدام هذا الحساب من جهاز آخر.</p></div></div>`;
         },
+        forgot() {
+          return `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">استعادة كلمة المرور</h1><p style="color:var(--mut)">أدخلي بريدك الإلكتروني وسنرسل لك رابطاً لتعيين كلمة مرور جديدة.</p><label for="fem" style="text-align:right">البريد الإلكتروني</label><input id="fem" type="email" autocomplete="username" placeholder="name@example.com" onkeydown="if(event.key==='Enter')forgotSubmit()"><p id="fer" style="color:var(--bad);margin:0 0 10px"></p><p id="fok" style="color:var(--ok);margin:0 0 10px"></p><button class="btn" style="width:100%" id="fbtn" onclick="forgotSubmit()">إرسال رابط الاستعادة</button><p><a href="#login" style="color:var(--pri)">العودة لتسجيل الدخول</a></p></div></div>`;
+        },
+        reset() {
+          return `<div class="hero"><div class="card"><div class="logo" style="justify-content:center;font-size:34px">${LOGO}BiochemX</div><h1 style="margin-top:20px">تعيين كلمة مرور جديدة</h1><p style="color:var(--mut)">اختاري كلمة مرور جديدة لحسابك.</p><label for="rpw" style="text-align:right">كلمة المرور الجديدة</label><input id="rpw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل" onkeydown="if(event.key==='Enter')resetSubmit()"><label for="rpw2" style="text-align:right">تأكيد كلمة المرور</label><input id="rpw2" type="password" autocomplete="new-password" onkeydown="if(event.key==='Enter')resetSubmit()"><p id="rer" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" id="rbtn" onclick="resetSubmit()">حفظ كلمة المرور الجديدة</button></div></div>`;
+        },
         "t-login"() {
           return backendReady
-            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:16px">دخول المدرس</h1><p style="color:var(--mut)">حسابات المعلمين تُنشأ/تُرقّى بواسطة مسؤول المنصة.</p><label style="text-align:right">بريد المعلم</label><input id="nm" type="email" autocomplete="username" placeholder="teacher@example.com"><label style="text-align:right">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password"><p id="er" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="doLogin('teacher')">دخول لوحة المعلم</button><p><a href="#login" style="color:var(--pri)">العودة لدخول الطالب</a></p></div></div>`
+            ? `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:16px">دخول المدرس</h1><p style="color:var(--mut)">حسابات المعلمين تُنشأ/تُرقّى بواسطة مسؤول المنصة.</p><label style="text-align:right">بريد المعلم</label><input id="nm" type="email" autocomplete="username" placeholder="teacher@example.com"><label style="text-align:right">كلمة المرور</label><input id="pw" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin('teacher')"><p id="er" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" id="tlbtn" onclick="doLogin('teacher')">دخول لوحة المعلم</button><p><a href="#login" style="color:var(--pri)">العودة لدخول الطالب</a></p></div></div>`
             : `<div class="hero"><div class="card"><div class="logo" style="justify-content:center">${LOGO}BiochemX</div><h1 style="margin-top:16px">دخول المدرس فقط</h1><p style="color:var(--mut)">هذه الصفحة مخصصة للمدرس. أدخل رمز التفعيل وكلمة المرور.</p><input id="nm" placeholder="اسم المدرس" autocomplete="username"><input id="tk" type="password" placeholder="رمز تفعيل المدرس" autocomplete="off"><input id="pw" type="password" placeholder="كلمة المرور" autocomplete="current-password">${S.tpw ? "" : '<input id="pw2" type="password" placeholder="إنشاء كلمة مرور جديدة (6 أحرف على الأقل)" autocomplete="new-password">'}<p id="er" style="color:var(--bad);margin:0 0 10px"></p><button class="btn" style="width:100%" onclick="doLogin('teacher')">${S.tpw ? "دخول لوحة المدرس ←" : "تفعيل حساب المدرس والدخول"}</button><p style="color:var(--mut);font-size:12px">لا يمكن للطلاب فتح لوحة الإدارة بدون بيانات المدرس.</p><a href="#login" style="color:var(--pri)">العودة لدخول الطالب</a></div></div>`;
         },
         welcome() {
@@ -1186,7 +1195,7 @@
         profile() {
           return shell(
             "profile",
-            `<h1>ملفي الشخصي</h1><div class="card" style="max-width:520px"><div class="ring" style="background:var(--soft);font-size:44px">☺</div><h2 style="text-align:center">${esc(S.user)}</h2><p style="text-align:center;color:var(--mut)">${S.role === "teacher" ? "مدرس" : "الصف الأول الثانوي"}</p><label>الاسم</label><input id="pn" value="${esc(S.user)}"><button class="btn" onclick="saveProfileName()">حفظ البيانات</button></div>`,
+            `<h1>ملفي الشخصي</h1><div class="card" style="max-width:520px"><div class="ring" style="background:var(--soft);font-size:44px">☺</div><h2 style="text-align:center">${esc(S.user)}</h2><p style="text-align:center;color:var(--mut)">${S.role === "teacher" ? "مدرس" : "الصف الأول الثانوي"}</p><label>الاسم</label><input id="pn" value="${esc(S.user)}"><button class="btn" onclick="saveProfileName()">حفظ البيانات</button>${backendReady ? `<hr style="border:0;border-top:1px solid var(--bd);margin:18px 0"><h2 style="font-size:18px">تغيير كلمة المرور</h2><label for="cpw" style="text-align:right">كلمة المرور الجديدة</label><input id="cpw" type="password" autocomplete="new-password" placeholder="6 أحرف على الأقل"><label for="cpw2" style="text-align:right">تأكيد كلمة المرور</label><input id="cpw2" type="password" autocomplete="new-password"><p id="cer" style="color:var(--bad);margin:0 0 6px"></p><p id="cok" style="color:var(--ok);margin:0 0 6px"></p><button class="btn o" id="cbtn" onclick="changePassword()">تغيير كلمة المرور</button>` : ""}</div>`,
           );
         },
         settings() {
@@ -1483,19 +1492,72 @@
         save();
         location.hash = "welcome";
       }
+      const TEACHER_EMAIL = "mennaallah672@gmail.com";
+      async function forgotSubmit() {
+        if (!backendReady) return;
+        const email = $("#fem").value.trim().toLowerCase();
+        const er = $("#fer"), ok = $("#fok");
+        er.textContent = ""; ok.textContent = "";
+        if (!email || !email.includes("@")) { er.textContent = "أدخلي بريداً إلكترونياً صحيحاً"; return; }
+        if (email === TEACHER_EMAIL) { er.textContent = "هذا البريد غير مخصص لحسابات الطلاب. تواصلي مع مسؤول المنصة."; return; }
+        const btn = $("#fbtn");
+        btn.disabled = true; btn.textContent = "جارٍ الإرسال...";
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+        btn.disabled = false; btn.textContent = "إرسال رابط الاستعادة";
+        if (error) { er.textContent = "تعذر إرسال الرابط الآن. حاولي مرة أخرى بعد قليل."; return; }
+        ok.textContent = "إذا كان هذا البريد مسجلاً لدينا فقد أرسلنا إليه رابط الاستعادة. راجعي بريدك الوارد.";
+      }
+      async function resetSubmit() {
+        const p1 = $("#rpw").value, p2 = $("#rpw2").value, er = $("#rer");
+        if (p1.length < 6) { er.textContent = "كلمة المرور لازم تكون 6 أحرف على الأقل"; return; }
+        if (p1 !== p2) { er.textContent = "كلمتا المرور غير متطابقتين"; return; }
+        const btn = $("#rbtn");
+        btn.disabled = true; btn.textContent = "جارٍ الحفظ...";
+        const { error } = await sb.auth.updateUser({ password: p1 });
+        btn.disabled = false; btn.textContent = "حفظ كلمة المرور الجديدة";
+        if (error) { er.textContent = "تعذر حفظ كلمة المرور. أعيدي فتح الرابط من بريدك وحاولي مرة أخرى."; return; }
+        toast("تم تغيير كلمة المرور بنجاح ✅");
+        location.hash = "login";
+      }
+      async function changePassword() {
+        const p1 = $("#cpw").value, p2 = $("#cpw2").value, er = $("#cer"), ok = $("#cok");
+        er.textContent = ""; ok.textContent = "";
+        if (p1.length < 6) { er.textContent = "كلمة المرور لازم تكون 6 أحرف على الأقل"; return; }
+        if (p1 !== p2) { er.textContent = "كلمتا المرور غير متطابقتين"; return; }
+        const btn = $("#cbtn");
+        btn.disabled = true; btn.textContent = "جارٍ الحفظ...";
+        const { error } = await sb.auth.updateUser({ password: p1 });
+        btn.disabled = false; btn.textContent = "تغيير كلمة المرور";
+        if (error) { er.textContent = "تعذر تغيير كلمة المرور. سجلي الخروج ثم الدخول وحاولي مرة أخرى."; return; }
+        $("#cpw").value = ""; $("#cpw2").value = "";
+        ok.textContent = "تم تغيير كلمة المرور بنجاح.";
+        toast("تم تغيير كلمة المرور بنجاح ✅");
+      }
       async function doLogin(r) {
         if (backendReady) {
-          const email = $("#nm").value.trim(), password = r === "teacher" ? $("#pw").value : $("#spw").value;
+          const email = $("#nm").value.trim().toLowerCase(), password = r === "teacher" ? $("#pw").value : $("#spw").value;
           const er = $(r === "teacher" ? "#er" : "#ser");
           if (!email || !password) { er.textContent = "أدخلي البريد الإلكتروني وكلمة المرور"; return; }
+          er.textContent = "";
+          const btn = $(r === "teacher" ? "#tlbtn" : "#slbtn");
+          const done = () => { if (btn) { btn.disabled = false; btn.textContent = r === "teacher" ? "دخول لوحة المعلم" : "دخول إلى المنصة"; } };
+          if (btn) { btn.disabled = true; btn.textContent = "جارٍ الدخول..."; }
           const { data, error } = await sb.auth.signInWithPassword({ email, password });
-          if (error) { er.textContent = "تعذر تسجيل الدخول. راجعي البريد وكلمة المرور."; return; }
+          if (error) {
+            done();
+            const m = (error.message || "").toLowerCase();
+            if (m.includes("email not confirmed")) er.textContent = "أكدي بريدك الإلكتروني أولاً من الرسالة المرسلة إليك ثم سجلي الدخول.";
+            else if (m.includes("invalid login")) er.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+            else if (m.includes("rate")) er.textContent = "محاولات كثيرة. انتظري قليلاً ثم حاولي مرة أخرى.";
+            else er.textContent = "تعذر تسجيل الدخول. راجعي البريد وكلمة المرور.";
+            return;
+          }
           const { data: profile } = await sb.from("profiles").select("role").eq("user_id",data.user.id).single();
           if (r === "teacher" && profile?.role !== "teacher") {
-            await sb.auth.signOut(); er.textContent = "هذا الحساب غير مفعّل كحساب معلم."; return;
+            await sb.auth.signOut(); done(); er.textContent = "هذا الحساب غير مفعّل كحساب معلم."; return;
           }
           if (r === "student" && profile?.role !== "student") {
-            await sb.auth.signOut(); er.textContent = "هذا الدخول مخصص لحسابات الطلاب."; return;
+            await sb.auth.signOut(); done(); er.textContent = "هذا الدخول مخصص لحسابات الطلاب."; return;
           }
           await applyRemoteSession(data.user);
           location.hash = r === "teacher" ? "t-home" : "welcome";
@@ -1562,7 +1624,7 @@
       function route() {
         theme();
         let h = location.hash.slice(1) || "login";
-        const pub = ["login", "register", "t-login"];
+        const pub = ["login", "register", "t-login", "forgot", "reset"];
         if (!S.user && !pub.includes(h)) {
           h = "login";
         }
