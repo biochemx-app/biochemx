@@ -992,6 +992,9 @@
       async function vrm(l) {
         if (backendReady) {
           const paths = [l.imagePath, l.videoPath, l.podcastPath].filter(Boolean);
+          (l.parts || []).forEach((p) =>
+            (p.files || []).forEach((f) => { if (f.path) paths.push(f.path); })
+          );
           if (paths.length) await sb.storage.from("lesson-media").remove(paths);
         }
         vdel(l.id);
@@ -1311,7 +1314,7 @@
               const gt = "لعبة مطابقة المصطلحات";
               S.results.push({ t: gt, p: 100 });
               save();
-              if (backendReady && S.uid)
+              if (backendReady && S.uid && S.role !== "teacher")
                 sb.from("results").insert({ user_id: S.uid, title: gt, percent: 100 })
                   .then(({ error }) => { if (error) console.warn("result sync failed", error); });
             }
@@ -1377,7 +1380,7 @@
             (Q.filter((q, i) => s.a[i] === q.ans).length / n) * 100,
           );
           S.results.push({ t, p: pctDone });
-          if (backendReady && S.uid)
+          if (backendReady && S.uid && S.role !== "teacher")
             sb.from("results").insert({ user_id: S.uid, title: t, percent: pctDone })
               .then(({ error }) => { if (error) console.warn("result sync failed", error); });
           save();
@@ -1385,6 +1388,7 @@
         route();
       }
       function mark(id) {
+        if (S.role === "teacher") return;
         S.viewed[id] = !S.viewed[id];
         save();
         if (backendReady && S.uid) {
@@ -1834,7 +1838,7 @@
         if (
           S.role === "teacher" &&
           !name.startsWith("t-") &&
-          !["settings", "profile", "login"].includes(name)
+          !["settings", "profile", "login", "home", "units", "unit", "lesson", "part", "exam"].includes(name)
         )
           name = "t-home";
         if (S.role === "student" && name.startsWith("t-") && name !== "t-login")
